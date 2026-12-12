@@ -703,6 +703,20 @@ class H(SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    # NO OLD PAGE FROM THE BROWSER'S CACHE: a reply with no
+    # Cache-Control of its own gets "no-cache", so the browser asks again each time (an unchanged file = a short 304) and an update
+    # of the tool shows at once. Pictures and videos keep their own max-age.
+    def send_header(self, k, v):
+        if k.lower() == "cache-control":
+            self._cc = True
+        super().send_header(k, v)
+
+    def end_headers(self):
+        if not getattr(self, "_cc", False):
+            super().send_header("Cache-Control", "no-cache")
+        self._cc = False
+        super().end_headers()
+
     def send_json(self, obj, code=200):
         b = json.dumps(obj).encode()
         self.send_response(code)
