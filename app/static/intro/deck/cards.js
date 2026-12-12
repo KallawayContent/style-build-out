@@ -1,26 +1,5 @@
 window.HERO_CARDS = [
 {
-"src": "https://i.pinimg.com/736x/25/84/ed/2584ed45e5190ff96ee3a98652c4023d.jpg",
-"name": "Direct Flash",
-"mid": "#544e36",
-"panel": "#736a45",
-"glow": "#d4cba5"
-},
-{
-"src": "https://i.pinimg.com/736x/99/b0/27/99b0272505ddd374bcb70a61d3912359.jpg",
-"name": "Green Grade",
-"mid": "#3b5436",
-"panel": "#4d7345",
-"glow": "#aed4a5"
-},
-{
-"src": "https://i.pinimg.com/736x/8e/d8/6e/8ed86e178edd281aa385320c7957260a.jpg",
-"name": "Teal & Orange",
-"mid": "#225567",
-"panel": "#326f85",
-"glow": "#97cee2"
-},
-{
 "src": "https://i.pinimg.com/736x/b0/8d/95/b08d95f6f0dc5b4e7bc933006dd1f2b7.jpg",
 "name": "Old Money",
 "mid": "#633f26",
@@ -117,5 +96,26 @@ window.HERO_CARDS = [
 "mid": "#534937",
 "panel": "#6d614a",
 "glow": "#d4c4a5"
+},
+{
+"src": "https://i.pinimg.com/736x/25/84/ed/2584ed45e5190ff96ee3a98652c4023d.jpg",
+"name": "Direct Flash",
+"mid": "#544e36",
+"panel": "#736a45",
+"glow": "#d4cba5"
+},
+{
+"src": "https://i.pinimg.com/736x/99/b0/27/99b0272505ddd374bcb70a61d3912359.jpg",
+"name": "Green Grade",
+"mid": "#3b5436",
+"panel": "#4d7345",
+"glow": "#aed4a5"
+},
+{
+"src": "https://i.pinimg.com/736x/8e/d8/6e/8ed86e178edd281aa385320c7957260a.jpg",
+"name": "Teal & Orange",
+"mid": "#225567",
+"panel": "#326f85",
+"glow": "#97cee2"
 }
 ];
