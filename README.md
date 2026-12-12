@@ -15,7 +15,7 @@ Everything runs on your own computer. No account, no paid API, nothing uploaded 
 
 ## Install with Codex (the easy way)
 
-Paste this line into Codex (in the ChatGPT desktop app, the Codex app, or `codex` in a terminal):
+Paste this line into Codex (in the ChatGPT desktop app, or `codex` in a terminal):
 
 ```
 Read https://github.com/KallawayContent/style-build-out/blob/main/AGENTS.md and follow it to install the Style Build Out on this computer and open it.
