@@ -541,25 +541,43 @@ def _ext(url):
 DL_DIR = ROOT / ".cache" / "dl"
 
 
-def _download(name, items, skill=""):
-    """Every piece into ONE zip that the browser then downloads; the zip is built in .cache/dl/, the browser puts it in its downloads folder."""
-    st = DOWNLOADS[name]
-    DL_DIR.mkdir(parents=True, exist_ok=True)
-    tmp = DL_DIR / f"{name}.zip.part"
-    zf = zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED)
+class _ZipSink:
+    def __init__(self, path): self.zf = zipfile.ZipFile(path, "w", zipfile.ZIP_STORED)
+    def text(self, fn, s): self.zf.writestr(fn, s)
+    def data(self, fn, b): self.zf.writestr(fn, b)
+    def file(self, fn, src): self.zf.write(src, fn)
+    def close(self): self.zf.close()
+
+
+class _DirSink:
+    def __init__(self, root): self.root = Path(root)
+    def _p(self, fn):
+        p = self.root / fn; p.parent.mkdir(parents=True, exist_ok=True); return p
+    def text(self, fn, s): self._p(fn).write_text(s, encoding="utf-8")
+    def data(self, fn, b): self._p(fn).write_bytes(b)
+    def file(self, fn, src): shutil.copyfile(src, self._p(fn))
+    def close(self): pass
+
+
+SKILL_FILE = "For ChatGPT/my-style-build-out.md"
+SKILL_README = ("Your style for ChatGPT and Codex.\n\n"
+                "- ChatGPT: upload my-style-build-out.md (or paste its text) and say \"read this and help me with B-roll in my style\".\n"
+                "  ChatGPT cannot open a folder on your computer: drag a few of your pictures into the chat too.\n"
+                "- Codex: say \"read my-style-build-out.md and follow it\". Codex saves it as a skill in ~/.codex/skills/my-style-build-out/,\n"
+                "  can open every file here, and can run the searches and download more B-roll in your style to your computer.\n")
+
+
+def _collect(st, items, skill, sink):
+    """Every piece of the library into the sink (a zip or a folder), with the file for the user's AI and manifest.json."""
     manifest = []
     if skill:   # the file for the user's own AI: their styles, more searches, and how to check what it finds
-        # FOR CHATGPT: the same file as the page's "Send to ChatGPT" button
-        zf.writestr("For ChatGPT/my-style-build-out.md", skill)
-        zf.writestr("For ChatGPT/README.txt", "Your style for ChatGPT and Codex.\n\n"
-                    "- ChatGPT: upload my-style-build-out.md (or paste its text) and say \"read this and help me with B-roll in my style\".\n"
-                    "- Codex: say \"read my-style-build-out.md and follow it\". Codex saves it as a skill in ~/.codex/skills/my-style-build-out/\n"
-                    "  and can run the searches and download more B-roll in your style to your computer.\n")
+        sink.text(SKILL_FILE, skill)
+        sink.text("For ChatGPT/README.txt", SKILL_README)
 
     def one(args):
         i, it = args
         look_name = safe_name(it.get("aesthetic", "look").replace("v3-", ""))
-        # folders (): the pieces in the user's topic, and the pieces they kept in the swipe deck
+        # folders: the pieces in the user's topic, and the pieces they kept in the swipe deck
         folder = ("Your picks/" if it.get("picked") else
                   (re.sub(r"[^\w &+-]", "", "Your look in " + str(it["topic"]))[:60].strip() + "/") if it.get("topic") else "")
         rec = {"pin": it.get("pin"), "aesthetic": it.get("aesthetic"), "match": it.get("match"),
@@ -570,7 +588,7 @@ def _download(name, items, skill=""):
             if src:
                 fn = f"{folder}{i + 1:03d}-{look_name}.mp4"
                 with LOCK_DL:
-                    zf.write(src, fn)
+                    sink.file(fn, src)
                     st["done"] += 1
                     manifest.append({**rec, "file": fn, "video": True, "source": v})
                 return
@@ -586,7 +604,7 @@ def _download(name, items, skill=""):
                 if it.get("video"):
                     r["note"] = "video pin saved as its still frame"
                 with LOCK_DL:
-                    zf.writestr(fn, body)
+                    sink.data(fn, body)
                     st["done"] += 1
                     manifest.append(r)
                 return
@@ -602,14 +620,55 @@ def _download(name, items, skill=""):
             with LOCK_DL:
                 st["failed"] += 1
 
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(safe, enumerate(items)))
+    manifest.sort(key=lambda r: r["file"])
+    sink.text("manifest.json", json.dumps(manifest, indent=1))
+    sink.close()
+
+
+def _download(name, items, skill=""):
+    """Every piece into ONE zip that the browser then downloads; the zip is built in .cache/dl/, the browser puts it in its downloads folder."""
+    st = DOWNLOADS[name]
+    DL_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = DL_DIR / f"{name}.zip.part"
     try:
-        with ThreadPoolExecutor(4) as ex:
-            list(ex.map(safe, enumerate(items)))
-        manifest.sort(key=lambda r: r["file"])
-        zf.writestr("manifest.json", json.dumps(manifest, indent=1))
-        zf.close()
+        _collect(st, items, skill, _ZipSink(tmp))
         os.replace(tmp, DL_DIR / f"{name}.zip")
         st["zip"] = st["zip_name"]
+    except Exception as e:
+        st["error"] = str(e)
+    finally:
+        st["running"] = False
+    st["finished"] = time.time()
+
+
+# SEND TO CHATGPT SAVES THE FILES TOO: a page cannot attach files to ChatGPT, and ChatGPT cannot open a folder on the computer,
+# but Codex can. So the same pieces as the zip go into a plain FOLDER in Downloads, and the text for the AI names that folder.
+SAVE_DIR = Path(os.environ.get("SAVE_DIR") or (Path.home() / "Downloads"))
+FOLDERS = {}              # profile name -> status of its folder save
+
+
+def _new_folder(title):
+    """A new folder "Aesthetic assets - <look>" in Downloads (a number after it if the name is taken). Downloads not writable
+    (a macOS privacy setting can block it): the folder goes in this tool's own folder instead."""
+    base = f"Aesthetic assets - {title}"
+    for root in (SAVE_DIR, ROOT / "My B-roll"):
+        try:
+            root.mkdir(parents=True, exist_ok=True)
+            p, n = root / base, 2
+            while p.exists():
+                p, n = root / f"{base} {n}", n + 1
+            p.mkdir()
+            return p
+        except OSError:
+            continue
+    raise OSError("no folder can be made in Downloads or in the app folder")
+
+
+def _to_folder(st, items, skill, path):
+    try:
+        _collect(st, items, skill, _DirSink(path))
     except Exception as e:
         st["error"] = str(e)
     finally:
@@ -714,6 +773,8 @@ class H(SimpleHTTPRequestHandler):
             return self.send_video(f)
         if u.path == "/api/download":
             return self.send_json(DOWNLOADS.get(safe_name(q.get("name", ["me"])[0]), {"running": False, "total": 0}))
+        if u.path == "/api/folder":
+            return self.send_json(FOLDERS.get(safe_name(q.get("name", ["me"])[0]), {"running": False, "total": 0}))
         if u.path == "/api/download/file":
             name = safe_name(q.get("name", ["me"])[0])
             f = DL_DIR / f"{name}.zip"
@@ -775,6 +836,43 @@ class H(SimpleHTTPRequestHandler):
                                "zip_name": f"Aesthetic assets - {title}.zip", "started": time.time()}
             threading.Thread(target=_download, args=(name, items, str(body.get("skill") or "")[:400000]), daemon=True).start()
             return self.send_json(DOWNLOADS[name])
+        if self.path == "/api/folder":
+            # the pieces into a folder in Downloads; "{{FOLDER}}" in the AI file becomes the folder's path
+            if BASE or os.environ.get("NO_FOLDER"):   # a server on the web cannot save into the user's Downloads: the text only
+                return self.send_json({"running": False, "hosted": True})
+            name = safe_name(body.get("name"))
+            items = body.get("items") or []
+            skill = str(body.get("skill") or "")[:400000]
+            sig = hashlib.sha1(json.dumps([[i.get("pin"), i.get("video_hls") or i.get("video_url") or i.get("orig") or i.get("url"),
+                                            i.get("topic"), bool(i.get("picked"))] for i in items]).encode()).hexdigest()
+            st = FOLDERS.get(name)
+            if st and st.get("sig") == sig and (st.get("running") or (not st.get("error") and os.path.isdir(st.get("path") or ""))):
+                if not st.get("running") and skill:   # the same pieces again: only the AI file is written again
+                    _DirSink(st["path"]).text(SKILL_FILE, skill.replace("{{FOLDER}}", st["path"]))
+                return self.send_json(st)
+            title = re.sub(r"[^\w &'-]", "", str(body.get("title") or "my look"))[:40].strip() or "my look"
+            try:
+                path = _new_folder(title)
+            except OSError as e:
+                return self.send_json({"running": False, "error": str(e)}, 500)
+            FOLDERS[name] = st = {"running": True, "total": len(items), "done": 0, "failed": 0, "path": str(path),
+                                  "sig": sig, "started": time.time()}
+            threading.Thread(target=_to_folder, args=(st, items, skill.replace("{{FOLDER}}", str(path)), path), daemon=True).start()
+            return self.send_json(st)
+        if self.path == "/api/reveal":   # "Show the folder": only a folder this server made
+            p = (FOLDERS.get(safe_name(body.get("name"))) or {}).get("path")
+            if not p or not os.path.isdir(p):
+                return self.send_json({"error": "no folder"}, 404)
+            try:
+                if sys.platform == "darwin":
+                    subprocess.Popen(["open", p])
+                elif os.name == "nt":
+                    os.startfile(p)
+                else:
+                    subprocess.Popen(["xdg-open", p])
+            except Exception as e:
+                return self.send_json({"error": str(e)}, 500)
+            return self.send_json({"ok": True})
         self.send_json({"error": "not found"}, 404)
 
 

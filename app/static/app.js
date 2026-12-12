@@ -1184,7 +1184,7 @@ $('#msave').addEventListener('click', async () => { const p = await saveProfile(
 // "package this with a skill file for people to run so that AI can be way more in depth with more than eight terms to search ...
 // a whole rundown of what styles they picked, what kind of other stuff to search, and then how best to scan the images".
 // One SKILL.md, made in the page from the user's own swipes: in the zip ("For your AI/") and on its own button.
-function aiSkill() {
+function aiSkill(folder) {
   const sc = scores(), kept = sc.filter(x => x.s.keep + x.s.love > 0), tot = kept.reduce((t, x) => t + x.s.keep + x.s.love, 0) || 1;
   const trashed = sc.filter(x => x.s.trash > 0 && x.s.keep + x.s.love === 0).sort((x, y) => y.s.trash - x.s.trash);
   const topic = S.topic || M.topic || '', subs = topic ? (M.subs?.length ? M.subs : topicSubjects(topic)) : [];
@@ -1192,7 +1192,7 @@ function aiSkill() {
   const q = t => `"${t}"`, phr = a => (a.phrases || a.search || []);
   const L = [];
   L.push('---', 'name: my-style-build-out',
-    `description: My video B-roll look ("${name}") from the Style Build Out at kallawayai.com/style-build-out. Use it when I ask for B-roll, footage, images or a moodboard in my style: it lists the styles I kept, the searches to run, and how to check, rank and tag what you find.`,
+    `description: My video B-roll look ("${name}") from Build Your Visual Aesthetic (kallawayai.com/visual-aesthetic). Use it when I ask for B-roll, footage, images or a moodboard in my style: it lists the styles I kept, the searches to run, and how to check, rank and tag what you find.`,
     '---', '', `# My style: ${name}`, '',
     '## How to use this file', '',
     '- **In ChatGPT:** read all of it. Then help me with B-roll in this look: ask what my next video is about, write a shot list',
@@ -1201,8 +1201,16 @@ function aiSkill() {
     '  so you can use it again in every project. Then follow "How to find more B-roll in my look" below, and save what you find',
     '  in a folder I name (else `~/Movies/My style B-roll/`). Tag the files when I edit with an AI editor (the last part).', '',
     `I made this on ${new Date().toISOString().slice(0, 10)} by swiping ${S.hist.length} pictures: ${S.keeps.length} kept, ${S.hist.length - S.keeps.length} trashed.`,
-    'Use it to find more B-roll (stills and videos) that looks like the pictures I kept.' + (topic ? ` My videos are about: **${topic}**.` : ''), '',
-    '## The styles I kept (the most first)', '');
+    'Use it to find more B-roll (stills and videos) that looks like the pictures I kept.' + (topic ? ` My videos are about: **${topic}**.` : ''), '');
+  if (folder) L.push('## My files', '',
+    `My B-roll pictures and videos are saved on my computer in this folder: \`${folder}\``, '',
+    '- One file for each piece, the best match first: `001-<style>.jpg` or `.mp4`.',
+    '- `Your picks/` = the pictures I kept while swiping.' + (topic ? ` \`Your look in ${topic}/\` = the pieces in my topic.` : ''),
+    '- `manifest.json` = for each file: its Pinterest link, its style and how close it is to my look.',
+    '- **Codex:** open this folder first and look at the files: they ARE my look. Use them when I ask for B-roll, and tag them',
+    '  (the last part of this file) when I edit with an AI editor. Do not download them again.',
+    '- **ChatGPT:** you cannot open this folder. I upload some of these pictures to the chat: study them, they show my look.', '');
+  L.push('## The styles I kept (the most first)', '');
   kept.slice(0, 8).forEach((x, i) => {
     const a = x.a, n = x.s.keep + x.s.love;
     L.push(`### ${i + 1}. ${a.name} (${Math.round(n / tot * 100)} % of my keeps: ${n} kept, ${x.s.trash} trashed)`, '', a.look || '', '',
@@ -1269,11 +1277,15 @@ function saveText(text, fn) {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 // SEND TO CHATGPT:
-// a site cannot attach a file to ChatGPT, so the click copies the whole file (with a first line for ChatGPT), saves the same file in
-// Downloads (for Codex or an upload), and shows a panel with "Open ChatGPT". chatgpt.com/?q= is not documented and too short for the file.
-const GPT_FILE = 'my-style-build-out.md';
-function gptText() {
-  return 'Here is my B-roll style from the Style Build Out (kallawayai.com/style-build-out). Read all of it, then follow "How to use this file".\n\n' + aiSkill();
+// a site cannot attach a file to ChatGPT, so the click copies the whole file (with a first line for ChatGPT) and shows a panel with
+// "Open ChatGPT". chatgpt.com/?q= is not documented and too short for the file.
+// THE FILES TOO: the same click
+// saves every piece in a folder in Downloads (api/folder), and the text names that folder: Codex can open it; ChatGPT cannot, so the
+// panel says to drag a few pictures into the chat.
+const GPT = { text: '', poll: 0 };
+function gptText(folder) {
+  return 'Here is my B-roll style from Build Your Visual Aesthetic (kallawayai.com/visual-aesthetic). Read all of it, then follow "How to use this file".\n'
+    + (folder ? `My B-roll pictures and videos are in this folder on my computer: ${folder}\n` : '') + '\n' + aiSkill(folder);
 }
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {
@@ -1281,16 +1293,54 @@ async function copyText(t) {
     let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { } ta.remove(); return ok;
   }
 }
+const shortPath = p => String(p || '').replace(/^\/Users\/[^/]+\//, '~/').replace(/^[A-Z]:\\Users\\[^\\]+\\/i, '');
+function gptSave(st) {
+  const box = $('#gptsave'); box.hidden = false;
+  if (!st || st.error || !st.path) {
+    $('#gptsavet').textContent = 'Your pieces could not be saved' + (st && st.error ? `: ${st.error}` : '') + '. The text is copied without them.';
+    $('#gptbar').style.width = '0'; $('#gptpath').textContent = ''; return;
+  }
+  const n = st.done + st.failed, all = Math.max(1, st.total);
+  $('#gptbar').style.width = `${Math.round((st.running ? n / all : 1) * 100)}%`;
+  $('#gptsavet').textContent = st.running ? `Saving your ${st.total} pieces: ${n} / ${st.total}`
+    : `Saved: ${st.done} pieces${st.failed ? ` (${st.failed} could not be fetched)` : ''}`;
+  $('#gptpath').textContent = shortPath(st.path);
+  $('#gptshow').hidden = st.running;
+}
 async function sendToGpt() {
-  const t = gptText(), ok = await copyText(t);
-  saveText(aiSkill(), GPT_FILE);
-  $('#gptfile').textContent = GPT_FILE;
-  $('#gpth').textContent = ok ? 'Your style is copied' : 'Your style is saved';
-  $('#gptpanel').hidden = false;
+  const title = $('#s2name')?.textContent.trim() || scores()[0]?.a.name || 'my look';   // the folder is named after the look on screen
+  const picks = S.keeps.map(k => ({ pin: k.it.pin, aesthetic: k.it.aesthetic, url: k.it.url, orig: k.it.orig, video: false, picked: true }));
+  const items = [...libraryItems(), ...picks];
+  $('#gpth').textContent = 'Copying your style…'; $('#gptsave').hidden = true; $('#gptshow').hidden = true; $('#gptpanel').hidden = false;
+  clearTimeout(GPT.poll);
+  const stP = items.length ? fetch('api/folder', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: S.name, title, items, skill: aiSkill('{{FOLDER}}') }) }).then(r => r.json()).catch(e => ({ error: String(e) }))
+    : Promise.resolve(null);
+  const textP = stP.then(st => gptText(st && !st.error && st.path ? st.path : ''));
+  // the copy starts in the click itself (Safari copies only then); the text follows when the folder is known
+  let ok = false;
+  try {
+    if (window.ClipboardItem && navigator.clipboard?.write) {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': textP.then(t => new Blob([t], { type: 'text/plain' })) })]); ok = true;
+    }
+  } catch (e) { ok = false; }
+  const st = await stP; GPT.text = await textP;
+  if (!ok) ok = await copyText(GPT.text);
+  $('#gpth').textContent = ok ? 'Your style is copied' : 'Press “Copy again” to copy your style';
+  $('#gptpics').hidden = !(st && st.path);
+  if (!items.length || !st || st.hosted) return;
+  gptSave(st);
+  const watch = async () => {
+    const s = await (await fetch('api/folder?name=' + encodeURIComponent(S.name))).json().catch(() => null);
+    if (s) gptSave(s);
+    if (s && s.running) GPT.poll = setTimeout(watch, 800);
+  };
+  if (st && st.running) GPT.poll = setTimeout(watch, 800);
 }
 $('#mai').addEventListener('click', sendToGpt);
+$('#gptshow').addEventListener('click', () => fetch('api/reveal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: S.name }) }));
 $('#gptopen').addEventListener('click', () => window.open('https://chatgpt.com/', '_blank', 'noopener'));
-$('#gptcopy').addEventListener('click', async () => { toast((await copyText(gptText())) ? 'Copied again' : 'Copy did not work: use the file in Downloads'); });
+$('#gptcopy').addEventListener('click', async () => { toast((await copyText(GPT.text || gptText(''))) ? 'Copied again' : 'Copy did not work: use the file in the folder'); });
 $('#gptclose').addEventListener('click', () => { $('#gptpanel').hidden = true; });
 // the paste key: ⌘V on a Mac, Ctrl+V on Windows and Linux
 if (!/mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '')) document.querySelectorAll('.pastekey').forEach(e => { e.textContent = 'Ctrl+V'; });

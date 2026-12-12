@@ -444,9 +444,14 @@ kbd{font:600 12px var(--sans);min-width:24px;height:24px;padding:0 6px;display:i
 
 /* "Send to ChatGPT" */
 .gptpanel{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:rgba(5,5,7,.82);backdrop-filter:blur(10px)}
-.gptcard{width:min(520px,calc(100vw - 40px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 30px 24px}
+.gptcard{width:min(600px,calc(100vw - 40px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 30px 24px}
 .gptcard p{color:var(--dim);margin:0 0 18px}
 .gptbtns{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
 .gptcard .gptsmall{font-size:14px;margin:0;border-top:1px solid var(--line);padding-top:16px}
 .gptcard .gptsmall b{color:var(--ink);font-weight:500}
-#gptfile{color:var(--ink)}
+.gptsave{display:flex;flex-direction:column;gap:8px;margin:0 0 20px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;color:var(--dim)}
+.gptsave b{color:var(--ink);font-weight:500}
+.gptsave u{height:5px;border-radius:3px;background:var(--line);overflow:hidden;text-decoration:none}
+.gptsave s{display:block;height:100%;width:0;background:var(--acc,#f3eee6);transition:width .4s}
+.gptsave span{font:12.5px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
+.gptcard .gptsmall+.gptsmall{border-top:0;padding-top:8px}

@@ -1,19 +1,5 @@
 window.HERO_CARDS = [
 {
-"src": "https://i.pinimg.com/736x/7b/7c/27/7b7c27d4471fc92922c19fdc9023528c.jpg",
-"name": "Golden Hour",
-"mid": "#675522",
-"panel": "#856f32",
-"glow": "#f2d588"
-},
-{
-"src": "https://i.pinimg.com/736x/1a/83/7f/1a837fa6842ef0e603fd89cf93c25232.jpg",
-"name": "Deep Blue",
-"mid": "#343a56",
-"panel": "#454e73",
-"glow": "#a5aed4"
-},
-{
 "src": "https://i.pinimg.com/736x/25/84/ed/2584ed45e5190ff96ee3a98652c4023d.jpg",
 "name": "Direct Flash",
 "mid": "#544e36",
@@ -124,5 +110,19 @@ window.HERO_CARDS = [
 "mid": "#364c54",
 "panel": "#456673",
 "glow": "#a5c7d4"
+},
+{
+"src": "https://i.pinimg.com/736x/eb/36/81/eb3681c6a8f7017966f38715da4c7afd.jpg",
+"name": "Motion Blur",
+"mid": "#374c53",
+"panel": "#4a656d",
+"glow": "#a5cad4"
+},
+{
+"src": "https://i.pinimg.com/736x/ab/53/ee/ab53ee5a6c26498880c9bd6148bbdc05.jpg",
+"name": "Lifestyle Candid",
+"mid": "#534937",
+"panel": "#6d614a",
+"glow": "#d4c4a5"
 }
 ];
