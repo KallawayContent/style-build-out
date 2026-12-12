@@ -65,12 +65,15 @@ jobs:
         run: |
           cd $HOME\style-build-out
           if ($env:PYCMD -eq 'uv') { & "$HOME\.local\bin\uv.exe" run --python 3.12 python app\start.py --stop } else { python app\start.py --stop }
+      - name: Put the app's log next to the screenshots
+        if: always()
+        run: |
+          mkdir $env:RUNNER_TEMP\out -Force | Out-Null
+          Copy-Item $HOME\style-build-out\.cache\server.out $env:RUNNER_TEMP\out\ -ErrorAction SilentlyContinue
       - name: Keep the screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: windows-${{ matrix.python }}
-          path: |
-            ${{ runner.temp }}\out
-            ~\style-build-out\.cache\server.out
+          path: ${{ runner.temp }}\out
           if-no-files-found: ignore

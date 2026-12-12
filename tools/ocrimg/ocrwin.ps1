@@ -15,6 +15,7 @@ $null = [Windows.Graphics.Imaging.SoftwareBitmap, Windows.Graphics.Imaging, Cont
 $null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
 $null = [Windows.Media.Ocr.OcrResult, Windows.Foundation, ContentType = WindowsRuntime]
 $null = [Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime]
+$null = [Windows.Graphics.Imaging.BitmapTransform, Windows.Graphics.Imaging, ContentType = WindowsRuntime]
 
 # PowerShell has no await: turn each WinRT operation into a .NET task and wait for it
 $asTask = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {
@@ -42,7 +43,19 @@ foreach ($path in $args) {
         $fs = [IO.File]::OpenRead([IO.Path]::GetFullPath($path))
         $stream = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($fs)
         $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
-        $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+        # small pictures (Pinterest thumbnails are 236-474 px wide) are read at about 1200 px: Windows OCR misses small letters
+        $scale = [Math]::Min(4.0, [Math]::Max(1.0, 1200.0 / [Math]::Max(1, $decoder.PixelWidth)))
+        $tr = New-Object Windows.Graphics.Imaging.BitmapTransform
+        $tr.ScaledWidth = [uint32][Math]::Round($decoder.PixelWidth * $scale); $tr.ScaledHeight = [uint32][Math]::Round($decoder.PixelHeight * $scale)
+        $tr.InterpolationMode = [Windows.Graphics.Imaging.BitmapInterpolationMode]::Fant
+        $mx = [double][Windows.Media.Ocr.OcrEngine]::MaxImageDimension
+        if ($tr.ScaledWidth -gt $mx -or $tr.ScaledHeight -gt $mx) {
+            $f = $mx / [Math]::Max($tr.ScaledWidth, $tr.ScaledHeight)
+            $tr.ScaledWidth = [uint32][Math]::Floor($tr.ScaledWidth * $f); $tr.ScaledHeight = [uint32][Math]::Floor($tr.ScaledHeight * $f)
+        }
+        $bitmap = Await ($decoder.GetSoftwareBitmapAsync([Windows.Graphics.Imaging.BitmapPixelFormat]::Bgra8,
+            [Windows.Graphics.Imaging.BitmapAlphaMode]::Premultiplied, $tr, [Windows.Graphics.Imaging.ExifOrientationMode]::RespectExifOrientation,
+            [Windows.Graphics.Imaging.ColorManagementMode]::DoNotColorManage)) ([Windows.Graphics.Imaging.SoftwareBitmap])
         $imgW = [double]$bitmap.PixelWidth; $imgH = [double]$bitmap.PixelHeight
         $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
         foreach ($line in $result.Lines) {
