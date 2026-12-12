@@ -1,19 +1,5 @@
 window.HERO_CARDS = [
 {
-"src": "https://i.pinimg.com/736x/7b/7c/27/7b7c27d4471fc92922c19fdc9023528c.jpg",
-"name": "Golden Hour",
-"mid": "#675522",
-"panel": "#856f32",
-"glow": "#f2d588"
-},
-{
-"src": "https://i.pinimg.com/736x/1a/83/7f/1a837fa6842ef0e603fd89cf93c25232.jpg",
-"name": "Deep Blue",
-"mid": "#343a56",
-"panel": "#454e73",
-"glow": "#a5aed4"
-},
-{
 "src": "https://i.pinimg.com/736x/25/84/ed/2584ed45e5190ff96ee3a98652c4023d.jpg",
 "name": "Direct Flash",
 "mid": "#544e36",
@@ -26,20 +12,6 @@ window.HERO_CARDS = [
 "mid": "#3b5436",
 "panel": "#4d7345",
 "glow": "#aed4a5"
-},
-{
-"src": "https://i.pinimg.com/736x/fb/f4/d9/fbf4d992c9b425034679a36868ac92ff.jpg",
-"name": "Infrared Bloom",
-"mid": "#5c2e2f",
-"panel": "#7a3d3f",
-"glow": "#d4a5a7"
-},
-{
-"src": "https://i.pinimg.com/736x/5e/ee/59/5eee59c519aadc2219ac011def582dc2.jpg",
-"name": "Black & Gold",
-"mid": "#544836",
-"panel": "#736045",
-"glow": "#d4c1a5"
 },
 {
 "src": "https://i.pinimg.com/736x/8e/d8/6e/8ed86e178edd281aa385320c7957260a.jpg",
@@ -63,39 +35,11 @@ window.HERO_CARDS = [
 "glow": "#a5d2d5"
 },
 {
-"src": "https://i.pinimg.com/736x/20/b1/55/20b155dd3d0d2f17ba10122d2ed1029b.jpg",
-"name": "Sunbleached",
-"mid": "#675022",
-"panel": "#856932",
-"glow": "#edcc8c"
-},
-{
-"src": "https://i.pinimg.com/736x/da/72/a0/da72a0237bba3d1f45de3a1b4d69aa46.jpg",
-"name": "City Pop",
-"mid": "#224167",
-"panel": "#325785",
-"glow": "#88b6f2"
-},
-{
 "src": "https://i.pinimg.com/736x/a6/2b/39/a62b394c559f2ecdbf26a031cb76673b.jpg",
 "name": "Dark Cinematic",
 "mid": "#364654",
 "panel": "#455e73",
 "glow": "#a5bfd4"
-},
-{
-"src": "https://i.pinimg.com/736x/e3/1f/7d/e31f7d013320982c358f1708b3bac8b0.jpg",
-"name": "Faded Rose",
-"mid": "#5b302f",
-"panel": "#79403e",
-"glow": "#d4a7a5"
-},
-{
-"src": "https://i.pinimg.com/736x/e6/ee/2c/e6ee2c22746c538250abed840040e0ce.jpg",
-"name": "Amber Haze",
-"mid": "#673c22",
-"panel": "#855132",
-"glow": "#f2ae88"
 },
 {
 "src": "https://i.pinimg.com/736x/a5/b5/72/a5b57229c719a2009c6eca19736b2997.jpg",
@@ -112,17 +56,66 @@ window.HERO_CARDS = [
 "glow": "#d4c7a5"
 },
 {
-"src": "https://i.pinimg.com/736x/b8/72/eb/b872eb50822fca00a1c0fa7c9bd907d6.jpg",
-"name": "Purple Grade",
-"mid": "#372862",
-"panel": "#493583",
-"glow": "#afa0d9"
-},
-{
 "src": "https://i.pinimg.com/736x/d4/85/58/d48558cfaaad046b6fdbad25ec866c92.jpg",
 "name": "Sun-Drenched Coastal",
 "mid": "#364c54",
 "panel": "#456673",
 "glow": "#a5c7d4"
+},
+{
+"src": "https://i.pinimg.com/736x/26/be/50/26be5081e3929d785b40bb2ff5e155fc.jpg",
+"name": "Film Green",
+"mid": "#4b5337",
+"panel": "#636d4a",
+"glow": "#c7d4a5"
+},
+{
+"src": "https://i.pinimg.com/736x/be/93/f3/be93f3c94593757158d6a44cfa1bbf2b.jpg",
+"name": "Kodachrome",
+"mid": "#534637",
+"panel": "#6d5e4a",
+"glow": "#d4bfa5"
+},
+{
+"src": "https://i.pinimg.com/736x/05/b4/6e/05b46e6415acdb9845e1e0e3d95df9a0.jpg",
+"name": "Moody Dark",
+"mid": "#585332",
+"panel": "#746d44",
+"glow": "#d7cfa3"
+},
+{
+"src": "https://i.pinimg.com/736x/e2/94/66/e29466bd4bb0e0b23d737fd7030a4164.jpg",
+"name": "Y2K Digicam",
+"mid": "#534937",
+"panel": "#6d614a",
+"glow": "#d4c3a5"
+},
+{
+"src": "https://i.pinimg.com/736x/76/d6/20/76d620150cbb71fbd2ccc691da94dc69.jpg",
+"name": "Cross-Processed",
+"mid": "#226742",
+"panel": "#308758",
+"glow": "#8beeb9"
+},
+{
+"src": "https://i.pinimg.com/736x/8c/4d/e1/8c4de14f24a1cdea56923ff83588afe4.jpg",
+"name": "Retro Vintage",
+"mid": "#584031",
+"panel": "#745543",
+"glow": "#d7b6a2"
+},
+{
+"src": "https://i.pinimg.com/736x/eb/36/81/eb3681c6a8f7017966f38715da4c7afd.jpg",
+"name": "Motion Blur",
+"mid": "#374c53",
+"panel": "#4a656d",
+"glow": "#a5cad4"
+},
+{
+"src": "https://i.pinimg.com/736x/ab/53/ee/ab53ee5a6c26498880c9bd6148bbdc05.jpg",
+"name": "Lifestyle Candid",
+"mid": "#534937",
+"panel": "#6d614a",
+"glow": "#d4c4a5"
 }
 ];
