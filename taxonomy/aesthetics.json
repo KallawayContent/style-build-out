@@ -1,0 +1,4147 @@
+{
+ "version": "0.6",
+ "updated": "2026-12-11",
+ "rule": "An aesthetic is how the picture looks (palette, light, grade, texture, mood), never what is in it. It must work for any niche; the subject comes from the script line.",
+ "families": [
+  "Blur & abstract",
+  "Colour grades",
+  "Colour-led",
+  "Cool & clean",
+  "Dark & low-key",
+  "Illustrated",
+  "Light & soft",
+  "Luxury & lifestyle",
+  "Tech & future",
+  "Texture & era",
+  "Warm & classic",
+  "Camera & optics",
+  "Fine art & print"
+ ],
+ "aesthetics": [
+  {
+   "id": "v3-dark-cinematic",
+   "name": "Dark Cinematic",
+   "aka": [
+    "low-key",
+    "moody"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "Mostly shadow, one hard light source, crushed blacks, faces and objects carved out of darkness.",
+   "palette": [
+    "#0B0B0D",
+    "#1E2124",
+    "#3A3F44",
+    "#8A8F94",
+    "#C9A86A"
+   ],
+   "light": "single hard key, low-key",
+   "grade": "crushed blacks, desaturated, slight teal shadows",
+   "mood": [
+    "intense",
+    "serious",
+    "focused",
+    "mysterious"
+   ],
+   "search": [
+    "dark cinematic aesthetic",
+    "low key lighting photography",
+    "moody cinematic stills",
+    "dark moody photography"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-gritty-bw",
+   "name": "Gritty Black & White",
+   "aka": [
+    "monochrome",
+    "b&w"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "High-contrast black and white with heavy grain, harsh light and deep shadows.",
+   "palette": [
+    "#000000",
+    "#2B2B2B",
+    "#7A7A7A",
+    "#CFCFCF",
+    "#FFFFFF"
+   ],
+   "light": "harsh, high contrast",
+   "grade": "monochrome, heavy grain",
+   "mood": [
+    "raw",
+    "timeless",
+    "tough",
+    "honest"
+   ],
+   "search": [
+    "black and white grain aesthetic",
+    "high contrast black and white photography",
+    "gritty black and white",
+    "black and white film grain"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "N",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-old-money",
+   "name": "Old Money",
+   "aka": [
+    "quiet luxury"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Warm & classic",
+   "look": "Muted warm neutrals, soft daylight, classic composition. Rich without showing off.",
+   "palette": [
+    "#1F2A44",
+    "#F4F1EA",
+    "#8A9A5B",
+    "#C8B79E",
+    "#6B4F3A"
+   ],
+   "light": "soft daylight, window light",
+   "grade": "muted, warm, low saturation",
+   "mood": [
+    "understated",
+    "assured",
+    "timeless",
+    "calm"
+   ],
+   "search": [
+    "old money aesthetic",
+    "quiet luxury aesthetic",
+    "old money aesthetic photography",
+    "classic understated aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-neon-night",
+   "name": "Neon Night",
+   "aka": [
+    "neon noir",
+    "cyber"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Colour-led",
+   "look": "Night lit by coloured artificial light: magenta, cyan, red neon, wet reflections, deep blue shadows.",
+   "palette": [
+    "#0B0B1A",
+    "#FF2E88",
+    "#00E5FF",
+    "#7B2FF7",
+    "#1B1F3B"
+   ],
+   "light": "neon and street light at night",
+   "grade": "saturated colour on deep shadow",
+   "mood": [
+    "electric",
+    "restless",
+    "nocturnal",
+    "futuristic"
+   ],
+   "search": [
+    "neon night aesthetic",
+    "neon lights photography",
+    "neon noir aesthetic",
+    "night neon reflections"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-cold-minimal",
+   "name": "Cold Minimal",
+   "aka": [
+    "clean",
+    "modern minimal"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Cool & clean",
+   "look": "Clean lines, lots of empty space, cool greys and steel blues, even soft light. Calm and precise.",
+   "palette": [
+    "#E6E8EB",
+    "#B8BEC6",
+    "#5C6670",
+    "#1E2328",
+    "#9FB4C7"
+   ],
+   "light": "flat, even, overcast or studio",
+   "grade": "cool, desaturated, clean",
+   "mood": [
+    "calm",
+    "precise",
+    "modern",
+    "controlled"
+   ],
+   "search": [
+    "cold minimal aesthetic",
+    "minimalist grey aesthetic",
+    "cool tone minimal photography",
+    "clean minimal aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-retro-film",
+   "name": "Shot on Film",
+   "aka": [
+    "film look",
+    "35mm",
+    "analog"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Texture & era",
+   "look": "Real film look: soft grain, gentle contrast, natural film colour. The picture looks shot on film, no film strips or borders.",
+   "palette": [
+    "#C1440E",
+    "#E6B655",
+    "#3A6B6E",
+    "#F2E3C6",
+    "#6D3B2A"
+   ],
+   "light": "natural light, sun",
+   "grade": "warm, faded, film grain, light leaks",
+   "mood": [
+    "nostalgic",
+    "warm",
+    "human",
+    "bittersweet"
+   ],
+   "search": [
+    "shot on 35mm film",
+    "shot on film photography",
+    "35mm film photography",
+    "kodak portra 400"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-earthy-rugged",
+   "name": "Earthy Rugged",
+   "aka": [
+    "earth tones"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Warm & classic",
+   "look": "Browns, olives and stone greys in flat natural light; matte, textured, weathered surfaces.",
+   "palette": [
+    "#3B3228",
+    "#6B5B45",
+    "#8A8A5C",
+    "#B7AA8E",
+    "#4A4F45"
+   ],
+   "light": "overcast daylight, natural",
+   "grade": "matte, earthy, low saturation",
+   "mood": [
+    "grounded",
+    "rugged",
+    "honest",
+    "quiet strength"
+   ],
+   "search": [
+    "earthy tones aesthetic",
+    "rugged earthy aesthetic",
+    "earth tone photography",
+    "moody earthy aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-teal-orange",
+   "name": "Teal & Orange",
+   "aka": [
+    "blockbuster grade"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Colour-led",
+   "look": "Blockbuster grade: teal-blue shadows, warm orange skin and highlights, punchy contrast, widescreen feel.",
+   "palette": [
+    "#0F3B4C",
+    "#1F6F78",
+    "#F28C38",
+    "#FFD3A3",
+    "#101820"
+   ],
+   "light": "hard key, warm practicals",
+   "grade": "teal shadows, orange highlights, high contrast",
+   "mood": [
+    "epic",
+    "cinematic",
+    "bold",
+    "dramatic"
+   ],
+   "search": [
+    "teal and orange aesthetic",
+    "teal and orange cinematic",
+    "cinematic color grading teal orange",
+    "orange and teal photography"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "N",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-nordic-overcast",
+   "name": "Nordic Overcast",
+   "aka": [
+    "moody grey",
+    "overcast"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Cool & clean",
+   "look": "Grey-green, cloudy flat light, muted and moody but calm. Fog, rain, soft grey skies.",
+   "palette": [
+    "#5E6B66",
+    "#8C9A94",
+    "#C7CFCB",
+    "#2F3A38",
+    "#A3A89B"
+   ],
+   "light": "overcast, fog, flat",
+   "grade": "desaturated, cool green-grey",
+   "mood": [
+    "moody",
+    "calm",
+    "reflective",
+    "melancholy"
+   ],
+   "search": [
+    "moody overcast aesthetic",
+    "grey rainy day aesthetic",
+    "scandinavian moody aesthetic",
+    "foggy muted aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "niche"
+  },
+  {
+   "id": "v3-sunbleached",
+   "name": "Sunbleached",
+   "aka": [
+    "sun-drenched",
+    "heat"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Warm & classic",
+   "look": "Harsh midday sun, bleached highlights, sandy and dusty tones, hard shadows and heat.",
+   "palette": [
+    "#E9D8A6",
+    "#C68B59",
+    "#F5F0E1",
+    "#7F4F24",
+    "#9DB4C0"
+   ],
+   "light": "harsh midday sun, hard shadows",
+   "grade": "bleached, warm, faded",
+   "mood": [
+    "hot",
+    "free",
+    "lazy",
+    "raw"
+   ],
+   "search": [
+    "sun bleached aesthetic",
+    "harsh sunlight aesthetic",
+    "sun drenched photography",
+    "hot summer faded aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-sodium-night",
+   "name": "Sodium Night",
+   "aka": [
+    "streetlight night",
+    "tungsten"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "Night under orange streetlights and tungsten: warm amber pools of light, deep shadows, grain.",
+   "palette": [
+    "#1A120B",
+    "#3C2A1E",
+    "#D9822B",
+    "#F2B263",
+    "#0B0F1A"
+   ],
+   "light": "sodium streetlight, tungsten",
+   "grade": "warm amber on black, grainy",
+   "mood": [
+    "lonely",
+    "late",
+    "cinematic",
+    "warm"
+   ],
+   "search": [
+    "orange street light night aesthetic",
+    "tungsten night photography",
+    "sodium light aesthetic",
+    "warm night street aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-dark-academia",
+   "name": "Dark Academia",
+   "aka": [
+    "scholar"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "Warm browns and deep greens in low lamplight; old paper, wood and tweed textures, slightly faded.",
+   "palette": [
+    "#2B1D14",
+    "#5C4033",
+    "#8B6F47",
+    "#C9B79C",
+    "#1F2A1F"
+   ],
+   "light": "lamplight, candle, rainy window",
+   "grade": "warm dark browns, faded",
+   "mood": [
+    "intellectual",
+    "melancholy",
+    "serious",
+    "classic"
+   ],
+   "search": [
+    "dark academia aesthetic",
+    "dark academia photography",
+    "warm dark brown aesthetic",
+    "lamplight aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-chrome-future",
+   "name": "Chrome Future",
+   "aka": [
+    "metallic",
+    "y3k"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Tech & future",
+   "look": "Liquid chrome, brushed silver and glossy metal with cool reflections. Sleek and futuristic.",
+   "palette": [
+    "#D9DDE2",
+    "#9AA3AD",
+    "#4B5563",
+    "#111827",
+    "#7DD3FC"
+   ],
+   "light": "studio, reflective",
+   "grade": "cool, metallic, glossy",
+   "mood": [
+    "futuristic",
+    "sleek",
+    "precise",
+    "cold"
+   ],
+   "search": [
+    "liquid chrome aesthetic",
+    "chrome aesthetic",
+    "futuristic chrome",
+    "silver metallic aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-clean-tech-white",
+   "name": "Clean Tech White",
+   "aka": [
+    "product-launch"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Tech & future",
+   "look": "Bright white spaces, soft shadows, rounded forms: the clean product-launch look.",
+   "palette": [
+    "#FFFFFF",
+    "#F1F3F5",
+    "#D0D5DB",
+    "#8A94A0",
+    "#2563EB"
+   ],
+   "light": "soft diffuse, shadowless",
+   "grade": "white, neutral, crisp",
+   "mood": [
+    "clean",
+    "optimistic",
+    "precise",
+    "calm"
+   ],
+   "search": [
+    "minimal white technology aesthetic",
+    "clean white futuristic interior",
+    "white tech aesthetic",
+    "minimal white product photography"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-abstract-gradient",
+   "name": "Abstract Gradient",
+   "aka": [
+    "mesh gradient"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Tech & future",
+   "look": "Soft colour gradients and glowing shapes with nothing recognisable, the AI-era wallpaper look.",
+   "palette": [
+    "#6D28D9",
+    "#2563EB",
+    "#06B6D4",
+    "#F472B6",
+    "#0B1020"
+   ],
+   "light": "glow, no source",
+   "grade": "smooth gradients, grain",
+   "mood": [
+    "dreamy",
+    "digital",
+    "abstract",
+    "calm"
+   ],
+   "search": [
+    "abstract gradient aesthetic",
+    "grainy gradient",
+    "abstract glow gradient",
+    "soft gradient blur aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-motion-blur",
+   "name": "Motion Blur",
+   "aka": [
+    "slow shutter"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Blur & abstract",
+   "look": "Movement smeared into streaks: people, lights and cities half-visible, energy over detail.",
+   "palette": [
+    "#111111",
+    "#3A3A3A",
+    "#D9822B",
+    "#4FB3E8",
+    "#E5E5E5"
+   ],
+   "light": "slow shutter, mixed",
+   "grade": "blurred, streaked",
+   "mood": [
+    "fast",
+    "chaotic",
+    "alive",
+    "dreamlike"
+   ],
+   "search": [
+    "motion blur photography",
+    "motion blur aesthetic",
+    "blurry motion people",
+    "slow shutter motion blur city"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "N",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-abstract-texture",
+   "name": "Abstract Close-Up",
+   "aka": [
+    "out of focus"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Blur & abstract",
+   "look": "So close or so out of focus you can't tell what it is: light, texture, shape and colour only.",
+   "palette": [
+    "#1C1C1C",
+    "#6B6B6B",
+    "#C9A86A",
+    "#8FA3B0",
+    "#EDEDED"
+   ],
+   "light": "varies",
+   "grade": "soft focus, textural",
+   "mood": [
+    "mysterious",
+    "calm",
+    "sensory",
+    "artful"
+   ],
+   "search": [
+    "abstract close up photography",
+    "out of focus abstract photography",
+    "abstract light photography",
+    "abstract texture photography"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "N",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-moody-dark",
+   "name": "Moody Dark",
+   "aka": [
+    "underexposed"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "Underexposed and natural: dim rooms, late light, soft dark shadows. Quiet, not dramatic.",
+   "palette": [
+    "#141414",
+    "#2A2723",
+    "#4A4540",
+    "#7D7368",
+    "#B3A89A"
+   ],
+   "light": "dim natural, late evening",
+   "grade": "underexposed, soft, muted",
+   "mood": [
+    "quiet",
+    "introspective",
+    "heavy",
+    "intimate"
+   ],
+   "search": [
+    "moody dark photography",
+    "underexposed moody photography",
+    "dark moody natural light",
+    "dim room aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-green-grade",
+   "name": "Green Grade",
+   "aka": [
+    "green tint"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Colour grades",
+   "look": "Everything pushed toward green: murky teal-greens, sickly fluorescents, deep forest shadows.",
+   "palette": [
+    "#0E1F17",
+    "#1F3D2B",
+    "#3E6B4E",
+    "#9BB89A",
+    "#D7E3C8"
+   ],
+   "light": "any",
+   "grade": "green-tinted",
+   "mood": [
+    "uneasy",
+    "moody",
+    "cinematic",
+    "strange"
+   ],
+   "search": [
+    "green color grade photography",
+    "green tint aesthetic",
+    "dark green aesthetic",
+    "green film look"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-red-grade",
+   "name": "Red Grade",
+   "aka": [
+    "red light"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Colour grades",
+   "look": "Bathed in red: red light, red tint, deep crimson shadows. Intense and urgent.",
+   "palette": [
+    "#1A0505",
+    "#5C0A0A",
+    "#B3001B",
+    "#FF4D4D",
+    "#2B1010"
+   ],
+   "light": "red light",
+   "grade": "red-tinted, high contrast",
+   "mood": [
+    "intense",
+    "urgent",
+    "dangerous",
+    "passionate"
+   ],
+   "search": [
+    "red light photography",
+    "red lighting aesthetic",
+    "red color grading",
+    "red tint aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-deep-blue",
+   "name": "Deep Blue",
+   "aka": [
+    "blue hour"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Colour grades",
+   "look": "Deep blue hour and blue-tinted shadows: cold, calm, nocturnal.",
+   "palette": [
+    "#03045E",
+    "#023E8A",
+    "#0077B6",
+    "#90E0EF",
+    "#0B132B"
+   ],
+   "light": "blue hour, moonlight",
+   "grade": "blue-tinted",
+   "mood": [
+    "calm",
+    "lonely",
+    "cold",
+    "deep"
+   ],
+   "search": [
+    "deep blue aesthetic",
+    "blue hour photography",
+    "dark blue aesthetic",
+    "blue tone photography"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-film-green",
+   "name": "Film Green",
+   "aka": [
+    "fuji look"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Colour grades",
+   "look": "The Fuji film look: cool greens in the shadows, soft muted colour, gentle grain.",
+   "palette": [
+    "#2F3E36",
+    "#5D7362",
+    "#A3B5A0",
+    "#E3E6D8",
+    "#C2A878"
+   ],
+   "light": "natural",
+   "grade": "green-cast film, muted",
+   "mood": [
+    "nostalgic",
+    "calm",
+    "everyday",
+    "soft"
+   ],
+   "search": [
+    "fujifilm green tones",
+    "fuji film photography",
+    "fujifilm aesthetic",
+    "green film photography"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-luxury-dark",
+   "name": "Luxury Black & Gold",
+   "aka": [
+    "black and gold"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Luxury & lifestyle",
+   "look": "Glossy black, gold highlights, rich textures and low light: expensive and sleek.",
+   "palette": [
+    "#0A0A0A",
+    "#1F1A14",
+    "#C9A227",
+    "#E8D8A8",
+    "#3A3A3A"
+   ],
+   "light": "low warm accent light",
+   "grade": "rich blacks, gold highlights",
+   "mood": [
+    "expensive",
+    "powerful",
+    "exclusive",
+    "sleek"
+   ],
+   "search": [
+    "black and gold luxury aesthetic",
+    "luxury dark aesthetic",
+    "black gold aesthetic",
+    "dark luxury lifestyle"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-ink-sketch",
+   "name": "Ink Sketch",
+   "aka": [
+    "pen and ink"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Black pen-and-ink drawing: crosshatching, loose lines, sketchbook energy.",
+   "palette": [
+    "#111111",
+    "#F4F1EA",
+    "#5A5A5A",
+    "#C9C2B6",
+    "#8B0000"
+   ],
+   "light": "n/a",
+   "grade": "black ink on paper",
+   "mood": [
+    "raw",
+    "thoughtful",
+    "artistic",
+    "honest"
+   ],
+   "search": [
+    "pen and ink illustration",
+    "ink sketch drawing",
+    "crosshatching illustration",
+    "sketchbook ink drawing"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-engraving",
+   "name": "Vintage Engraving",
+   "aka": [
+    "etching"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Old etched and engraved plates: fine parallel lines, sepia paper, encyclopedia feel.",
+   "palette": [
+    "#2B2118",
+    "#F2E6CF",
+    "#8C7B62",
+    "#5A4A3A",
+    "#C9B79C"
+   ],
+   "light": "n/a",
+   "grade": "fine line etching, sepia",
+   "mood": [
+    "historic",
+    "wise",
+    "serious",
+    "classic"
+   ],
+   "search": [
+    "vintage engraving illustration",
+    "etching illustration",
+    "antique engraving",
+    "victorian engraving art"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-anime-painted",
+   "name": "Anime Painted",
+   "aka": [
+    "anime scenery"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Hand-painted anime scenery: glowing skies, detailed towns and nature, cinematic calm.",
+   "palette": [
+    "#4FB3E8",
+    "#F7D488",
+    "#6BAA75",
+    "#F2F2F2",
+    "#2E4A62"
+   ],
+   "light": "n/a",
+   "grade": "painted, saturated sky",
+   "mood": [
+    "nostalgic",
+    "hopeful",
+    "calm",
+    "cinematic"
+   ],
+   "search": [
+    "anime background art",
+    "anime scenery painting",
+    "anime landscape aesthetic",
+    "painted anime sky"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-pixel-art",
+   "name": "Pixel Art",
+   "aka": [
+    "8-bit"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Low-res pixel scenes and sprites: retro games, limited palettes, chunky detail.",
+   "palette": [
+    "#1B1B3A",
+    "#693668",
+    "#F47E3E",
+    "#4FB3E8",
+    "#F2F2F2"
+   ],
+   "light": "n/a",
+   "grade": "pixelated, limited palette",
+   "mood": [
+    "nostalgic",
+    "playful",
+    "nerdy",
+    "cozy"
+   ],
+   "search": [
+    "pixel art scenery",
+    "pixel art aesthetic",
+    "pixel art city night",
+    "16 bit pixel art landscape"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "M",
+    "temp": "N",
+    "finish": "C",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-bright-airy",
+   "name": "Bright & Airy",
+   "aka": [
+    "high-key",
+    "light and airy"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Light & soft",
+   "look": "Overexposed and soft: creamy whites, pale neutrals, lots of light, gentle shadows.",
+   "palette": [
+    "#FFFFFF",
+    "#F7F3EE",
+    "#E9DCCB",
+    "#D6CFC4",
+    "#B8A99A"
+   ],
+   "light": "bright window light, high key",
+   "grade": "lifted shadows, soft, low contrast",
+   "mood": [
+    "fresh",
+    "calm",
+    "clean",
+    "hopeful"
+   ],
+   "search": [
+    "bright and airy aesthetic",
+    "light airy photography",
+    "high key soft aesthetic",
+    "white soft aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-dark-romantic",
+   "name": "Dark Romantic",
+   "aka": [
+    "vamp",
+    "dark feminine"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "Deep reds and blacks, candlelight, velvet shadows, rich and moody.",
+   "palette": [
+    "#0D0D0D",
+    "#5B0E14",
+    "#8E1B2A",
+    "#C9A27E",
+    "#2B1E24"
+   ],
+   "light": "candlelight, low warm light",
+   "grade": "rich deep reds, dark",
+   "mood": [
+    "sensual",
+    "mysterious",
+    "intense",
+    "romantic"
+   ],
+   "search": [
+    "dark romantic aesthetic",
+    "dark red aesthetic",
+    "moody red candlelight aesthetic",
+    "dark feminine aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-dreamy-haze",
+   "name": "Dreamy Haze",
+   "aka": [
+    "ethereal",
+    "pastel"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Light & soft",
+   "look": "Soft focus and bloom, pastel pinks and lavenders, hazy glow like a memory.",
+   "palette": [
+    "#F9D5E5",
+    "#E2C6F0",
+    "#FFF1E6",
+    "#C9D6EA",
+    "#F4ACB7"
+   ],
+   "light": "diffused, backlit haze",
+   "grade": "soft focus, bloom, pastel",
+   "mood": [
+    "dreamy",
+    "tender",
+    "nostalgic",
+    "soft"
+   ],
+   "search": [
+    "dreamy aesthetic",
+    "soft focus pastel aesthetic",
+    "hazy dreamy photography",
+    "ethereal pastel aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-warm-neutral",
+   "name": "Warm Neutral",
+   "aka": [
+    "beige",
+    "neutral"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Light & soft",
+   "look": "Beige, oat, cream and taupe; soft daylight, clean and calm, quietly elegant.",
+   "palette": [
+    "#F3EDE4",
+    "#E3D5C3",
+    "#C8B49A",
+    "#A38F78",
+    "#FFFFFF"
+   ],
+   "light": "soft daylight",
+   "grade": "warm, low contrast, creamy",
+   "mood": [
+    "calm",
+    "elegant",
+    "soft",
+    "put-together"
+   ],
+   "search": [
+    "beige aesthetic",
+    "neutral tones aesthetic",
+    "warm neutral aesthetic",
+    "cream beige minimal aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-candy-pastel",
+   "name": "Candy Pastel",
+   "aka": [
+    "pastel pop"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Colour-led",
+   "look": "Bright, saturated pastels: bubblegum pink, mint, butter yellow, baby blue. Playful and glossy.",
+   "palette": [
+    "#FFB5D8",
+    "#B5F2D8",
+    "#FFF3A3",
+    "#A8D8FF",
+    "#FFFFFF"
+   ],
+   "light": "bright even light",
+   "grade": "saturated pastel, glossy",
+   "mood": [
+    "playful",
+    "sweet",
+    "fun",
+    "optimistic"
+   ],
+   "search": [
+    "pastel aesthetic",
+    "candy pastel aesthetic",
+    "colorful pastel photography",
+    "pastel pink and blue aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-faded-rose",
+   "name": "Faded Rose",
+   "aka": [
+    "dusty pink",
+    "mauve"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Texture & era",
+   "look": "Dusty pinks and mauves on soft vintage film; muted, nostalgic and gentle.",
+   "palette": [
+    "#D8A7B1",
+    "#B5838D",
+    "#E5C1C5",
+    "#6D6875",
+    "#F2E3DB"
+   ],
+   "light": "soft window light",
+   "grade": "faded film, muted pink",
+   "mood": [
+    "nostalgic",
+    "gentle",
+    "romantic",
+    "wistful"
+   ],
+   "search": [
+    "dusty pink aesthetic",
+    "muted pink vintage aesthetic",
+    "mauve aesthetic",
+    "faded pink film aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-sun-drenched-coastal",
+   "name": "Sun-Drenched Coastal",
+   "aka": [
+    "mediterranean",
+    "blue and white"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Colour-led",
+   "look": "Bright Mediterranean light: saturated blues, clean whites, warm skin, deep shadows.",
+   "palette": [
+    "#0E6BA8",
+    "#FFFFFF",
+    "#5BC0EB",
+    "#F4E1C1",
+    "#E07A5F"
+   ],
+   "light": "bright sun, clear sky",
+   "grade": "saturated blue and white",
+   "mood": [
+    "carefree",
+    "fresh",
+    "joyful",
+    "sunny"
+   ],
+   "search": [
+    "blue and white aesthetic",
+    "mediterranean summer aesthetic",
+    "bright blue summer aesthetic",
+    "sunny coastal aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-tropical-lush",
+   "name": "Tropical Lush",
+   "aka": [
+    "jungle"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Colour-led",
+   "look": "Saturated jungle greens, palm shadows, turquoise water and bright heat.",
+   "palette": [
+    "#0B6E4F",
+    "#2BB673",
+    "#F9C80E",
+    "#00A6A6",
+    "#FFF4E0"
+   ],
+   "light": "bright sun, dappled palm shade",
+   "grade": "saturated, warm greens",
+   "mood": [
+    "lush",
+    "alive",
+    "escapist",
+    "vibrant"
+   ],
+   "search": [
+    "tropical aesthetic",
+    "palm shadow aesthetic",
+    "tropical green aesthetic",
+    "lush tropical photography"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-lifestyle-candid",
+   "name": "Lifestyle Candid",
+   "aka": [
+    "candid"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Luxury & lifestyle",
+   "look": "Bright, natural, everyday moments caught mid-action, never posed.",
+   "palette": [
+    "#F5EFE6",
+    "#D9C3A5",
+    "#8FA67A",
+    "#E8A87C",
+    "#5B7A99"
+   ],
+   "light": "natural daylight",
+   "grade": "true-to-life, warm",
+   "mood": [
+    "real",
+    "warm",
+    "relatable",
+    "easy"
+   ],
+   "search": [
+    "candid lifestyle photography",
+    "natural lifestyle aesthetic",
+    "candid everyday aesthetic",
+    "lifestyle photography natural light"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-soft-luxury",
+   "name": "Soft Luxury",
+   "aka": [
+    "champagne"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Luxury & lifestyle",
+   "look": "Cream, champagne and gold with silk, marble and soft glow. Luxury that feels gentle.",
+   "palette": [
+    "#F6F0E6",
+    "#E6D3B3",
+    "#C9A227",
+    "#FFFFFF",
+    "#B9A38A"
+   ],
+   "light": "soft glow, window light",
+   "grade": "warm, creamy, glossy",
+   "mood": [
+    "elegant",
+    "indulgent",
+    "calm",
+    "refined"
+   ],
+   "search": [
+    "soft luxury aesthetic",
+    "cream and gold aesthetic",
+    "champagne aesthetic",
+    "silk and gold aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-bokeh",
+   "name": "Bokeh Lights",
+   "aka": [
+    "fairy lights"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Blur & abstract",
+   "look": "Points of light melted into soft circles; dreamy, festive and out of focus.",
+   "palette": [
+    "#1A1423",
+    "#F2C14E",
+    "#F4ACB7",
+    "#FFE5D9",
+    "#5A4E7C"
+   ],
+   "light": "fairy lights, city lights at night",
+   "grade": "soft-focus glow",
+   "mood": [
+    "dreamy",
+    "magical",
+    "warm",
+    "nostalgic"
+   ],
+   "search": [
+    "bokeh lights aesthetic",
+    "bokeh photography",
+    "dreamy bokeh aesthetic",
+    "fairy light bokeh"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-iridescent",
+   "name": "Iridescent",
+   "aka": [
+    "holographic",
+    "prism"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Tech & future",
+   "look": "Holographic sheen: shifting pinks, blues and lilacs like oil on water or prism light.",
+   "palette": [
+    "#E0C3FC",
+    "#8EC5FC",
+    "#F9D5E5",
+    "#C2F0FC",
+    "#FFFFFF"
+   ],
+   "light": "prism light, reflections",
+   "grade": "holographic, pastel shimmer",
+   "mood": [
+    "dreamy",
+    "futuristic",
+    "playful",
+    "magical"
+   ],
+   "search": [
+    "iridescent aesthetic",
+    "holographic aesthetic",
+    "prism light photography",
+    "holographic texture"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-purple-grade",
+   "name": "Purple Grade",
+   "aka": [
+    "violet"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Colour grades",
+   "look": "Violet and lilac light: purple dusk, ultraviolet glow, dreamy-dark.",
+   "palette": [
+    "#1E0B33",
+    "#4B1D7A",
+    "#8E44AD",
+    "#C39BD3",
+    "#F2D7FF"
+   ],
+   "light": "violet light, dusk",
+   "grade": "purple-tinted",
+   "mood": [
+    "dreamy",
+    "mystical",
+    "nocturnal",
+    "moody"
+   ],
+   "search": [
+    "purple aesthetic",
+    "purple light photography",
+    "violet lighting aesthetic",
+    "purple dusk aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-retro-vintage",
+   "name": "Retro Vintage",
+   "aka": [
+    "mid-century"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Texture & era",
+   "look": "Mid-century colour: faded teals, mustard, cherry red, rounded type and printed-paper feel.",
+   "palette": [
+    "#D9A441",
+    "#3A7D7B",
+    "#C0392B",
+    "#F4E8D0",
+    "#6B4E3D"
+   ],
+   "light": "flat, bright",
+   "grade": "faded print colour",
+   "mood": [
+    "nostalgic",
+    "playful",
+    "warm",
+    "charming"
+   ],
+   "search": [
+    "retro vintage aesthetic",
+    "1960s aesthetic",
+    "mid century vintage aesthetic",
+    "50s retro aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-doodle-overlay",
+   "name": "Drawn-On",
+   "aka": [
+    "scribble"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Photos with hand-drawn scribbles, arrows, stars and handwriting on top.",
+   "palette": [
+    "#FFFFFF",
+    "#111111",
+    "#FF4D4D",
+    "#FFD60A",
+    "#4D96FF"
+   ],
+   "light": "any",
+   "grade": "photo plus white or colour marker lines",
+   "mood": [
+    "playful",
+    "personal",
+    "creative",
+    "casual"
+   ],
+   "search": [
+    "doodle on photo aesthetic",
+    "hand drawn doodles on photos",
+    "scribble on photo aesthetic",
+    "drawing on pictures aesthetic"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-illustrated",
+   "name": "Gouache Storybook",
+   "aka": [
+    "gouache",
+    "storybook",
+    "painted"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Opaque painted gouache: flat soft colour, visible brush texture, storybook warmth.",
+   "palette": [
+    "#F2E8D5",
+    "#E07A5F",
+    "#3D405B",
+    "#81B29A",
+    "#F2CC8F"
+   ],
+   "light": "n/a",
+   "grade": "painted, flat colour",
+   "mood": [
+    "warm",
+    "imaginative",
+    "gentle",
+    "storybook"
+   ],
+   "search": [
+    "gouache illustration",
+    "gouache painting aesthetic",
+    "storybook illustration gouache",
+    "gouache landscape illustration"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-watercolour",
+   "name": "Watercolour",
+   "aka": [
+    "watercolor"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Loose watercolour washes: soft bleeding edges, paper texture, light and airy colour.",
+   "palette": [
+    "#A8DADC",
+    "#F4ACB7",
+    "#F1FAEE",
+    "#B5C99A",
+    "#FFE5B4"
+   ],
+   "light": "n/a",
+   "grade": "soft washes, paper grain",
+   "mood": [
+    "gentle",
+    "dreamy",
+    "fresh",
+    "delicate"
+   ],
+   "search": [
+    "watercolor illustration",
+    "loose watercolor painting",
+    "watercolor aesthetic",
+    "watercolor landscape"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-line-art",
+   "name": "Minimal Line Art",
+   "aka": [
+    "one-line"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Single continuous lines and minimal outlines on plain backgrounds; elegant and sparse.",
+   "palette": [
+    "#FFFFFF",
+    "#111111",
+    "#E9DCC9",
+    "#D8A7B1",
+    "#C9C2B6"
+   ],
+   "light": "n/a",
+   "grade": "thin black line, empty space",
+   "mood": [
+    "elegant",
+    "calm",
+    "simple",
+    "modern"
+   ],
+   "search": [
+    "minimal line art",
+    "single line drawing",
+    "one line art",
+    "minimalist line illustration"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-clay-3d",
+   "name": "3D Clay",
+   "aka": [
+    "claymorphism"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Soft rounded 3D renders that look like clay or toys: matte pastel colours, cute and tactile.",
+   "palette": [
+    "#FFB5A7",
+    "#A8DADC",
+    "#FFE66D",
+    "#B8E0D2",
+    "#F7F7F7"
+   ],
+   "light": "n/a",
+   "grade": "soft render, matte",
+   "mood": [
+    "cute",
+    "playful",
+    "friendly",
+    "tactile"
+   ],
+   "search": [
+    "3d clay illustration",
+    "clay 3d render",
+    "cute 3d illustration",
+    "claymorphism"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-botanical",
+   "name": "Vintage Botanical",
+   "aka": [
+    "botanical plate"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "Antique botanical plates: detailed flowers, leaves and labels on aged paper.",
+   "palette": [
+    "#F2E8CF",
+    "#6B8F71",
+    "#C9A0A0",
+    "#8C6B4F",
+    "#E9C46A"
+   ],
+   "light": "n/a",
+   "grade": "fine detailed colour plates",
+   "mood": [
+    "natural",
+    "classic",
+    "calm",
+    "curious"
+   ],
+   "search": [
+    "vintage botanical illustration",
+    "antique botanical print",
+    "botanical drawing vintage",
+    "scientific flower illustration"
+   ],
+   "new": false,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-thermal-vision",
+   "name": "Thermal Vision",
+   "aka": [
+    "thermal camera",
+    "ironbow",
+    "heat signature"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Camera & optics",
+   "look": "Everything shown as heat: white-hot and orange shapes glowing out of deep purple-blue cold, with no real light, shadow or texture.",
+   "palette": [
+    "#0B0221",
+    "#3A0CA3",
+    "#B5179E",
+    "#F77F00",
+    "#FCFFA4"
+   ],
+   "light": "heat, not light: brightness means temperature",
+   "grade": "ironbow heat-map colours, smooth gradients",
+   "mood": [
+    "predatory",
+    "clinical",
+    "intense",
+    "otherworldly"
+   ],
+   "search": [
+    "thermal imaging art",
+    "thermal camera portrait",
+    "thermal vision aesthetic",
+    "thermal photography art",
+    "heat map photography art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "N",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-kodachrome",
+   "name": "Kodachrome",
+   "aka": [
+    "slide film",
+    "1960s colour"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Texture & era",
+   "look": "1950s-60s slide-film colour: lipstick reds, deep sky blues and inky blacks, crisp, saturated and sunny.",
+   "palette": [
+    "#B22222",
+    "#F2C14E",
+    "#1F5FA8",
+    "#2E4A3A",
+    "#F3E9D2"
+   ],
+   "light": "bright sun, open shade",
+   "grade": "rich saturated reds and blues, deep blacks, fine grain",
+   "mood": [
+    "optimistic",
+    "vivid",
+    "classic",
+    "nostalgic"
+   ],
+   "search": [
+    "kodachrome photography",
+    "1960s kodachrome photos",
+    "vintage kodachrome color photography",
+    "1950s color slide photography",
+    "saturated vintage color film photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-liminal",
+   "name": "Liminal",
+   "aka": [
+    "liminal space",
+    "backrooms",
+    "uncanny"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Cool & clean",
+   "look": "Too-still, empty-feeling frames under flat fluorescent or overcast light: washed pale aqua and cream, dead-centre angles, familiar but slightly wrong.",
+   "palette": [
+    "#F2F4EE",
+    "#D9E2D6",
+    "#A9C8C4",
+    "#6FA8B8",
+    "#E3DDB8"
+   ],
+   "light": "flat fluorescent tubes or dull overcast",
+   "grade": "washed-out pale colour, cool fluorescent green-white cast",
+   "mood": [
+    "uncanny",
+    "still",
+    "eerie",
+    "nostalgic"
+   ],
+   "search": [
+    "liminal space photography",
+    "liminal spaces aesthetic",
+    "empty fluorescent room photography",
+    "liminal pool aesthetic",
+    "uncanny empty places photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-bleach-bypass",
+   "name": "Bleach Bypass",
+   "aka": [
+    "silver retention",
+    "skip bleach"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Colour grades",
+   "look": "Colour drained to half, silvery highlights, heavy contrast and grit: the hard war-film look.",
+   "palette": [
+    "#121314",
+    "#3E4245",
+    "#7C7F7A",
+    "#B9B8AE",
+    "#8C6A4F"
+   ],
+   "light": "hard daylight or overhead",
+   "grade": "half colour, silver highlights, crunchy contrast",
+   "mood": [
+    "gritty",
+    "brutal",
+    "tense",
+    "serious"
+   ],
+   "search": [
+    "bleach bypass photography",
+    "bleach bypass film still",
+    "desaturated high contrast cinematography",
+    "silver retention film look",
+    "gritty desaturated film stills"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-all-black",
+   "name": "All Black",
+   "aka": [
+    "black on black",
+    "stealth",
+    "blackout"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "Black on black: matte black surfaces against black backgrounds, a thin edge of soft light, almost no colour.",
+   "palette": [
+    "#050505",
+    "#111111",
+    "#1C1C1E",
+    "#2E2E30",
+    "#6E6E73"
+   ],
+   "light": "soft low side light that only traces edges",
+   "grade": "near-monochrome black, matte",
+   "mood": [
+    "stealth",
+    "powerful",
+    "minimal",
+    "focused"
+   ],
+   "search": [
+    "all black aesthetic",
+    "black on black photography",
+    "matte black aesthetic",
+    "black monochrome product photography",
+    "dark minimal black aesthetic"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "N",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-god-rays",
+   "name": "God Rays",
+   "aka": [
+    "sunbeams",
+    "light beams"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Dark & low-key",
+   "look": "Solid beams of sun cutting through a window, trees, dust or fog while everything else falls into shadow.",
+   "palette": [
+    "#07090C",
+    "#1C2633",
+    "#4A6075",
+    "#C9D6E0",
+    "#E8C887"
+   ],
+   "light": "hard beams through haze, smoke or dust",
+   "grade": "deep shadow, glowing shafts, lifted haze",
+   "mood": [
+    "epic",
+    "spiritual",
+    "dramatic",
+    "awed"
+   ],
+   "search": [
+    "sun rays through window dark room",
+    "sunbeams through trees forest",
+    "light beams through window photography",
+    "crepuscular rays photography",
+    "sunbeams through dust photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-wong-kar-wai",
+   "name": "Wong Kar-wai Blur",
+   "aka": [
+    "step-print smear",
+    "hong kong 90s film"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Blur & abstract",
+   "look": "Step-printed smears of motion in saturated green, red and amber night light: grainy, intimate and restless, like 90s Hong Kong cinema.",
+   "palette": [
+    "#0E1A14",
+    "#2F6B4F",
+    "#C1272D",
+    "#E8A33D",
+    "#14101A"
+   ],
+   "light": "neon, fluorescent and bare bulbs at night",
+   "grade": "saturated greens and reds, smeared motion, grain",
+   "mood": [
+    "lonely",
+    "romantic",
+    "restless",
+    "nocturnal"
+   ],
+   "search": [
+    "wong kar wai cinematography",
+    "fallen angels 1995 cinematography",
+    "chungking express cinematography",
+    "in the mood for love cinematography",
+    "step printing motion blur photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-amber-haze",
+   "name": "Amber Haze",
+   "aka": [
+    "orange fog",
+    "dust storm"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Colour grades",
+   "look": "The air itself is orange: everything sunk in a thick amber haze of dust or smoke, low contrast, shapes fading into the glow.",
+   "palette": [
+    "#2A1607",
+    "#7A3E0F",
+    "#D9822B",
+    "#F2B263",
+    "#F7DDB0"
+   ],
+   "light": "sun filtered through dust or smoke",
+   "grade": "orange monochrome, low contrast, heavy haze",
+   "mood": [
+    "apocalyptic",
+    "epic",
+    "lonely",
+    "surreal"
+   ],
+   "search": [
+    "orange haze cinematography",
+    "blade runner 2049 orange",
+    "orange dust storm aesthetic",
+    "orange fog photography",
+    "amber haze film still"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-arctic-frost",
+   "name": "Arctic Frost",
+   "aka": [
+    "ice cold",
+    "glacier"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Cool & clean",
+   "look": "Icy whites and glacier cyans, frost crystals on every surface, breath in the air and a crisp, hard cold light.",
+   "palette": [
+    "#F4FAFF",
+    "#CDE7F0",
+    "#8EC3D6",
+    "#3E7C99",
+    "#0F2A3A"
+   ],
+   "light": "hard cold sun or flat snow light",
+   "grade": "icy cyan-white, crisp, slightly desaturated",
+   "mood": [
+    "cold",
+    "disciplined",
+    "pure",
+    "sharp"
+   ],
+   "search": [
+    "icy blue aesthetic",
+    "frost macro photography",
+    "arctic cold aesthetic photography",
+    "frozen ice aesthetic",
+    "cold breath winter photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-solarized",
+   "name": "Solarized",
+   "aka": [
+    "solarisation",
+    "man ray",
+    "sabattier"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Texture & era",
+   "look": "Darkroom solarisation: tones partly flipped into negative, bright silver lines tracing every edge, black and white turned dreamlike.",
+   "palette": [
+    "#0A0A0A",
+    "#3D3F44",
+    "#9AA0A6",
+    "#E6E9EC",
+    "#7B6F5C"
+   ],
+   "light": "studio light, partly reversed in the darkroom",
+   "grade": "half-negative silver tones, glowing outlines",
+   "mood": [
+    "surreal",
+    "artistic",
+    "uncanny",
+    "dreamlike"
+   ],
+   "search": [
+    "solarized photography",
+    "man ray solarization",
+    "solarised black and white portrait",
+    "darkroom solarization print",
+    "solarization photography art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-silhouette",
+   "name": "Silhouette",
+   "aka": [
+    "contre-jour",
+    "backlit"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Dark & low-key",
+   "look": "Figures and objects reduced to pure black shapes against a bright sky, window or glow: the outline is everything.",
+   "palette": [
+    "#0A0A0A",
+    "#1A1410",
+    "#E07A2E",
+    "#F6C26B",
+    "#F9E7C8"
+   ],
+   "light": "strong backlight: low sun, window or doorway",
+   "grade": "pure black shapes on a bright glow",
+   "mood": [
+    "graphic",
+    "mysterious",
+    "bold",
+    "cinematic"
+   ],
+   "search": [
+    "silhouette photography",
+    "backlit silhouette aesthetic",
+    "silhouette window light photography",
+    "sunset silhouette photography",
+    "contre jour photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-baroque-chiaroscuro",
+   "name": "Baroque Chiaroscuro",
+   "aka": [
+    "old master",
+    "caravaggio",
+    "rembrandt light"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Fine art & print",
+   "look": "Old-master oil painting: figures lit by one warm light out of total darkness, rich earth tones, visible brush and varnish.",
+   "palette": [
+    "#0B0907",
+    "#2E1F14",
+    "#7A4E2D",
+    "#D9A066",
+    "#8B1E1E"
+   ],
+   "light": "painted single candle or high window, deep falloff",
+   "grade": "oil paint, warm glazes, black backgrounds",
+   "mood": [
+    "dramatic",
+    "intense",
+    "sacred",
+    "timeless"
+   ],
+   "search": [
+    "chiaroscuro painting",
+    "caravaggio painting",
+    "baroque painting dramatic light",
+    "rembrandt painting",
+    "old master oil painting"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-ink-wash",
+   "name": "Ink Wash",
+   "aka": [
+    "sumi-e",
+    "shan shui",
+    "brush ink"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Fine art & print",
+   "look": "East Asian brush and ink: soft grey washes, misty layers, a few confident black strokes and a lot of empty paper.",
+   "palette": [
+    "#F4F0E6",
+    "#D9D4C7",
+    "#8C8A85",
+    "#3A3A3A",
+    "#0D0D0D"
+   ],
+   "light": "n/a",
+   "grade": "black ink washes on rice paper, wide empty space",
+   "mood": [
+    "calm",
+    "wise",
+    "spacious",
+    "disciplined"
+   ],
+   "search": [
+    "chinese ink wash painting",
+    "sumi e painting",
+    "ink wash landscape",
+    "japanese ink painting",
+    "shan shui painting"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-art-deco",
+   "name": "Art Deco",
+   "aka": [
+    "gatsby",
+    "jazz age",
+    "deco gold"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Illustrated",
+   "look": "1920s geometric glamour: sunbursts, fans and stepped lines in gold on emerald and black, sleek, symmetrical and polished.",
+   "palette": [
+    "#0B1E1A",
+    "#0F4C3A",
+    "#C9A227",
+    "#F2E6C9",
+    "#1A1A1A"
+   ],
+   "light": "n/a",
+   "grade": "flat geometric shapes, metallic gold linework",
+   "mood": [
+    "glamorous",
+    "ambitious",
+    "bold",
+    "elegant"
+   ],
+   "search": [
+    "art deco illustration",
+    "art deco gold pattern",
+    "tamara de lempicka painting",
+    "art deco geometric art",
+    "art deco mural"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "C",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-1bit-dither",
+   "name": "1-Bit Dither",
+   "aka": [
+    "dithered",
+    "bitmap",
+    "obra dinn"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Tech & future",
+   "look": "Pictures built from two colours of dots: dithered black-and-bone patterns, like an early 1-bit computer picture or a ghost-ship game.",
+   "palette": [
+    "#0B0B0B",
+    "#1B2A24",
+    "#E8E6D9",
+    "#7FB069",
+    "#FFFFFF"
+   ],
+   "light": "n/a",
+   "grade": "two colours only, dot and checker patterns",
+   "mood": [
+    "retro",
+    "eerie",
+    "nerdy",
+    "precise"
+   ],
+   "search": [
+    "dithering art",
+    "1 bit pixel art",
+    "dithered image art",
+    "bitmap dither illustration",
+    "obra dinn art style"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "N",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-synthwave",
+   "name": "Synthwave",
+   "aka": [
+    "outrun",
+    "retrowave"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Tech & future",
+   "look": "80s retro-future art: a striped magenta-orange sun over glowing grid lines, chrome edges and deep purple night.",
+   "palette": [
+    "#0D0221",
+    "#261447",
+    "#FF3864",
+    "#FF9E3D",
+    "#2DE2E6"
+   ],
+   "light": "glowing horizon, neon lines",
+   "grade": "magenta-orange gradients on deep purple",
+   "mood": [
+    "retro",
+    "driving",
+    "electric",
+    "nostalgic"
+   ],
+   "search": [
+    "synthwave landscape art",
+    "retrowave sunset art",
+    "synthwave sunset art",
+    "80s retro futurism landscape",
+    "synthwave grid art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-isometric",
+   "name": "Isometric Diorama",
+   "aka": [
+    "isometric 3d",
+    "tiny world"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Tech & future",
+   "look": "Tiny 3D worlds seen from a 45-degree angle: neat cut-away rooms and blocks, crisp edges, cool dusk colour with small warm lights.",
+   "palette": [
+    "#1F2937",
+    "#3B82F6",
+    "#A5B4FC",
+    "#F9FAFB",
+    "#F59E0B"
+   ],
+   "light": "soft global light, small warm lamps",
+   "grade": "crisp 3D, cool dusk tones",
+   "mood": [
+    "organised",
+    "smart",
+    "neat",
+    "curious"
+   ],
+   "search": [
+    "isometric 3d illustration",
+    "isometric room render",
+    "isometric diorama",
+    "low poly isometric art",
+    "isometric city illustration"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   },
+   "tier": "niche"
+  },
+  {
+   "id": "v3-point-cloud",
+   "name": "Point Cloud",
+   "aka": [
+    "lidar scan",
+    "3d scan",
+    "particles"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Tech & future",
+   "look": "Scenes and bodies rebuilt from millions of glowing dots on black, like a 3D laser scan drifting apart.",
+   "palette": [
+    "#000000",
+    "#0A1A2F",
+    "#00B4D8",
+    "#90E0EF",
+    "#FFFFFF"
+   ],
+   "light": "self-lit points",
+   "grade": "glowing dots on black, depth fade",
+   "mood": [
+    "futuristic",
+    "analytical",
+    "ghostly",
+    "vast"
+   ],
+   "search": [
+    "point cloud art",
+    "lidar scan art",
+    "3d point cloud visualization",
+    "particle portrait 3d",
+    "lidar aesthetic"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-retro-sci-fi",
+   "name": "Retro Sci-Fi Art",
+   "aka": [
+    "70s sci-fi",
+    "retrofuturism",
+    "space age"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Illustrated",
+   "look": "1970s paperback sci-fi painting: vast scale, ochre and teal skies, airbrushed glow, giant hard-edged shapes and tiny figures.",
+   "palette": [
+    "#E07A2E",
+    "#2A9D8F",
+    "#F4D35E",
+    "#1D2D44",
+    "#E9E3D5"
+   ],
+   "light": "painted glowing horizons",
+   "grade": "airbrushed gradients, gouache texture",
+   "mood": [
+    "visionary",
+    "vast",
+    "optimistic",
+    "adventurous"
+   ],
+   "search": [
+    "syd mead art",
+    "retro futurism concept art",
+    "70s sci fi concept art",
+    "retro space art painting",
+    "70s science fiction painting"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-ligne-claire",
+   "name": "Ligne Claire",
+   "aka": [
+    "moebius",
+    "clear line"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Illustrated",
+   "look": "Clean, even ink outlines filled with flat soft colour, pale desert skies and calm vast spaces, in the Moebius manner.",
+   "palette": [
+    "#F2E3C6",
+    "#E9A86B",
+    "#7FB7BE",
+    "#D3624D",
+    "#1E1E1E"
+   ],
+   "light": "n/a",
+   "grade": "even black outlines, flat soft colour",
+   "mood": [
+    "dreamlike",
+    "spacious",
+    "clear",
+    "adventurous"
+   ],
+   "search": [
+    "moebius art",
+    "moebius illustration landscape",
+    "ligne claire illustration",
+    "jean giraud art",
+    "clean line comic art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-90s-anime",
+   "name": "90s Anime",
+   "aka": [
+    "cel anime",
+    "retro anime"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Illustrated",
+   "look": "Hand-painted cel animation of the late 80s and 90s: dusky muted colour, film grain, hard cel shadows and moody night tones.",
+   "palette": [
+    "#1B1F3B",
+    "#3E5C76",
+    "#C05746",
+    "#E8C07D",
+    "#0E2A1F"
+   ],
+   "light": "n/a",
+   "grade": "hand-painted cels, film grain, soft colour bleed",
+   "mood": [
+    "nostalgic",
+    "cool",
+    "melancholy",
+    "cinematic"
+   ],
+   "search": [
+    "90s anime aesthetic",
+    "retro anime art",
+    "90s anime cel art",
+    "80s anime scenery",
+    "cel animation background art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-ember-glow",
+   "name": "Ember Glow",
+   "aka": [
+    "firelight",
+    "sparks"
+   ],
+   "lean": "masc",
+   "crossover": false,
+   "family": "Dark & low-key",
+   "look": "Lit only by fire: orange flicker across faces and hands, flying sparks and embers against deep black.",
+   "palette": [
+    "#070504",
+    "#2A1208",
+    "#B8430F",
+    "#F2862B",
+    "#FFD08A"
+   ],
+   "light": "open flame, embers, sparks",
+   "grade": "deep black, hot orange highlights, flicker",
+   "mood": [
+    "fierce",
+    "primal",
+    "driven",
+    "intense"
+   ],
+   "search": [
+    "firelight photography",
+    "sparks and embers photography",
+    "face lit by fire photography",
+    "flying sparks dark photography",
+    "fire light portrait photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "niche"
+  },
+  {
+   "id": "v3-infrared-bloom",
+   "name": "Infrared Bloom",
+   "aka": [
+    "aerochrome",
+    "false colour infrared"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Camera & optics",
+   "look": "Infrared false colour: every green turns hot pink, red or white against deep blue skies, the familiar made alien.",
+   "palette": [
+    "#E63E6D",
+    "#F7A1C4",
+    "#FFFFFF",
+    "#3A86C8",
+    "#7A1F3D"
+   ],
+   "light": "bright sun",
+   "grade": "false colour, pink-red foliage, deep blue sky",
+   "mood": [
+    "surreal",
+    "dreamy",
+    "bold",
+    "otherworldly"
+   ],
+   "search": [
+    "infrared photography pink trees",
+    "aerochrome photography",
+    "infrared film photography",
+    "false color infrared landscape",
+    "infrared portrait photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "niche"
+  },
+  {
+   "id": "v3-super-8",
+   "name": "Super 8 Memory",
+   "aka": [
+    "home movie",
+    "8mm"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Texture & era",
+   "look": "Small-gauge home-movie film: heavy soft grain, a warm flicker, sun flares and dark vignettes, like a half-remembered summer.",
+   "palette": [
+    "#E9B872",
+    "#C2553A",
+    "#6E8B74",
+    "#F3E1C7",
+    "#3B2A22"
+   ],
+   "light": "low sun, lens flare",
+   "grade": "warm saturated, heavy grain, flicker, vignette",
+   "mood": [
+    "nostalgic",
+    "tender",
+    "carefree",
+    "bittersweet"
+   ],
+   "search": [
+    "super 8 film stills",
+    "super 8 aesthetic",
+    "8mm film aesthetic",
+    "super 8 film summer",
+    "vintage home movie stills"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-direct-flash",
+   "name": "Direct Flash",
+   "aka": [
+    "flash at night",
+    "paparazzi flash"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Dark & low-key",
+   "look": "Harsh on-camera flash at night: bright flat subjects, a hard shadow behind and a background that falls to black.",
+   "palette": [
+    "#000000",
+    "#1A1A1A",
+    "#F5E6DA",
+    "#D94F4F",
+    "#FFFFFF"
+   ],
+   "light": "harsh on-camera flash, dark background",
+   "grade": "bright flat highlights, hard drop shadows, black falloff",
+   "mood": [
+    "bold",
+    "candid",
+    "cool",
+    "nightlife"
+   ],
+   "search": [
+    "direct flash photography",
+    "flash photography night",
+    "harsh flash portrait",
+    "on camera flash aesthetic",
+    "flash photography black background"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "N",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-old-hollywood",
+   "name": "Old Hollywood Glamour",
+   "aka": [
+    "golden age hollywood",
+    "hurrell",
+    "glamour portrait"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Luxury & lifestyle",
+   "look": "1930s-40s studio glamour: silky silver black and white, sculpted butterfly light, glowing highlights and velvet blacks.",
+   "palette": [
+    "#0A0A0A",
+    "#2E2E2E",
+    "#8C8C8C",
+    "#E5E1DA",
+    "#FFFFFF"
+   ],
+   "light": "butterfly key, hair light, soft spot",
+   "grade": "glossy silver black and white, soft glow",
+   "mood": [
+    "glamorous",
+    "iconic",
+    "confident",
+    "timeless"
+   ],
+   "search": [
+    "old hollywood glamour photography",
+    "george hurrell photography",
+    "1940s hollywood portrait",
+    "black and white glamour portrait",
+    "vintage hollywood studio portrait"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "N",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "niche"
+  },
+  {
+   "id": "v3-shadow-play",
+   "name": "Shadow Play",
+   "aka": [
+    "sun shadows",
+    "gobo light",
+    "dappled light"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Warm & classic",
+   "look": "Hard sunlight broken into graphic shadow patterns of blinds, leaves and window frames across faces, walls and objects.",
+   "palette": [
+    "#F7F1E5",
+    "#F3E3C3",
+    "#D9A066",
+    "#8C5A3C",
+    "#2B2119"
+   ],
+   "light": "hard sun through blinds, leaves or patterned glass",
+   "grade": "warm, crisp, graphic shadow",
+   "mood": [
+    "warm",
+    "artful",
+    "intimate",
+    "golden"
+   ],
+   "search": [
+    "shadow play photography",
+    "sunlight shadows aesthetic",
+    "window light shadows photography",
+    "leaf shadows aesthetic",
+    "hard shadow sunlight photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-caustic-light",
+   "name": "Caustic Light",
+   "aka": [
+    "water light",
+    "pool reflections"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Cool & clean",
+   "look": "Rippling nets of light reflected off water, dancing over skin, walls and objects in clear aqua tones.",
+   "palette": [
+    "#E6F7F7",
+    "#9ED8DB",
+    "#3FA7B5",
+    "#1D5D73",
+    "#F5F1E6"
+   ],
+   "light": "sun reflected through moving water",
+   "grade": "bright rippling light nets, aqua tint",
+   "mood": [
+    "serene",
+    "dreamy",
+    "fresh",
+    "hypnotic"
+   ],
+   "search": [
+    "caustic light photography",
+    "water reflection light aesthetic",
+    "pool light reflections",
+    "water caustics",
+    "rippling light on wall"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-fluted-glass",
+   "name": "Fluted Glass",
+   "aka": [
+    "reeded glass",
+    "ribbed glass"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Blur & abstract",
+   "look": "Seen through ribbed or reeded glass: the subject split into soft vertical stripes of blur, calm and modern.",
+   "palette": [
+    "#EDEBE7",
+    "#C9CED3",
+    "#9FB1BC",
+    "#D8C3B0",
+    "#5E6B73"
+   ],
+   "light": "soft daylight behind ribbed glass",
+   "grade": "vertical ribbed distortion, soft",
+   "mood": [
+    "calm",
+    "modern",
+    "mysterious",
+    "soft"
+   ],
+   "search": [
+    "fluted glass photography",
+    "reeded glass aesthetic",
+    "ribbed glass distortion photography",
+    "through textured glass photography",
+    "fluted glass portrait"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-autochrome",
+   "name": "Autochrome",
+   "aka": [
+    "early colour",
+    "lumière"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Texture & era",
+   "look": "The first colour photos (1900s-1930s): soft speckled colour like pointillist paint, muted greens and rose, a dreamy glow.",
+   "palette": [
+    "#8A9A5B",
+    "#C97B63",
+    "#D9C27E",
+    "#5B6E8C",
+    "#EADFC8"
+   ],
+   "light": "soft daylight",
+   "grade": "speckled starch-grain colour, muted, soft",
+   "mood": [
+    "dreamy",
+    "delicate",
+    "nostalgic",
+    "painterly"
+   ],
+   "search": [
+    "autochrome photography",
+    "autochrome lumiere",
+    "early color photography",
+    "1910s color photographs",
+    "vintage autochrome portrait"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-disco-light",
+   "name": "Disco Ball Light",
+   "aka": [
+    "mirror ball",
+    "sparkle light"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Dark & low-key",
+   "look": "A dark room scattered with hundreds of sharp flecks of silver-white light from a mirror ball, sliding over walls, skin and objects.",
+   "palette": [
+    "#0D0B14",
+    "#2A1F3D",
+    "#C9A0DC",
+    "#F2D7A6",
+    "#FFFFFF"
+   ],
+   "light": "mirror-ball reflections, a single spot",
+   "grade": "dark, sparkling, crisp light flecks",
+   "mood": [
+    "festive",
+    "glamorous",
+    "magical",
+    "electric"
+   ],
+   "search": [
+    "disco ball light reflections",
+    "disco ball aesthetic",
+    "mirror ball light room",
+    "disco ball reflections photography",
+    "disco ball light on face"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-pastel-symmetry",
+   "name": "Pastel Symmetry",
+   "aka": [
+    "wes anderson",
+    "storybook symmetry"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Colour-led",
+   "look": "Dead-centre symmetrical frames in muted candy pastels, flat even light and everything in its exact place.",
+   "palette": [
+    "#F4B6C2",
+    "#F7DDB0",
+    "#9AC6C5",
+    "#C94C4C",
+    "#F9F4EC"
+   ],
+   "light": "flat, even, frontal",
+   "grade": "muted pastels, perfectly centred",
+   "mood": [
+    "quirky",
+    "charming",
+    "orderly",
+    "whimsical"
+   ],
+   "search": [
+    "wes anderson cinematography",
+    "accidentally wes anderson",
+    "symmetrical pastel photography",
+    "pastel symmetry aesthetic",
+    "symmetrical pastel architecture"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-impressionist",
+   "name": "Impressionist",
+   "aka": [
+    "monet",
+    "plein air"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Fine art & print",
+   "look": "Light made of short dabs of paint: shimmering colour, soft edges, sun and water broken into strokes.",
+   "palette": [
+    "#A7C4E5",
+    "#F2D388",
+    "#B5C99A",
+    "#E8A0A8",
+    "#6D8BB3"
+   ],
+   "light": "painted outdoor sun",
+   "grade": "broken brushstrokes, light-filled colour",
+   "mood": [
+    "joyful",
+    "soft",
+    "fleeting",
+    "warm"
+   ],
+   "search": [
+    "impressionist painting",
+    "claude monet painting",
+    "impressionism landscape painting",
+    "impressionist oil painting light",
+    "plein air impressionism"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-art-nouveau",
+   "name": "Art Nouveau",
+   "aka": [
+    "mucha",
+    "belle époque"
+   ],
+   "lean": "fem",
+   "crossover": false,
+   "family": "Fine art & print",
+   "look": "Flowing whiplash lines and ornamental halos around the subject in muted gold, sage and rose, in the manner of Mucha.",
+   "palette": [
+    "#E9DCC4",
+    "#C49A6C",
+    "#6F8F72",
+    "#B65C5C",
+    "#3D3A3A"
+   ],
+   "light": "n/a",
+   "grade": "flowing outlines, muted gold and sage",
+   "mood": [
+    "graceful",
+    "romantic",
+    "ornate",
+    "dreamy"
+   ],
+   "search": [
+    "alphonse mucha painting",
+    "art nouveau portrait illustration",
+    "art nouveau painting",
+    "mucha style portrait",
+    "art nouveau floral illustration"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-risograph",
+   "name": "Risograph",
+   "aka": [
+    "riso print",
+    "two-colour print"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Fine art & print",
+   "look": "Two or three fluorescent inks printed in grainy layers that don't quite line up: fluoro pink, blue and yellow on paper.",
+   "palette": [
+    "#FF48B0",
+    "#0078BF",
+    "#FFE800",
+    "#F5F0E6",
+    "#1A1A1A"
+   ],
+   "light": "n/a",
+   "grade": "grainy spot-colour ink, misregistered layers",
+   "mood": [
+    "playful",
+    "indie",
+    "bold",
+    "crafted"
+   ],
+   "search": [
+    "risograph illustration",
+    "risograph art",
+    "risograph print portrait",
+    "riso print landscape",
+    "two color risograph illustration"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-cyanotype",
+   "name": "Cyanotype",
+   "aka": [
+    "sun print",
+    "prussian blue print"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Fine art & print",
+   "look": "Sun-printed in Prussian blue: ghostly white shapes and soft edges on a deep blue ground, with handmade paper texture.",
+   "palette": [
+    "#0B2E59",
+    "#1F4E8C",
+    "#4A7FB5",
+    "#D6E4F0",
+    "#F7F9FB"
+   ],
+   "light": "sun print",
+   "grade": "Prussian blue and white, soft edges",
+   "mood": [
+    "calm",
+    "delicate",
+    "dreamy",
+    "crafted"
+   ],
+   "search": [
+    "cyanotype print",
+    "cyanotype photography",
+    "cyanotype print botanical",
+    "cyanotype portrait",
+    "cyanotype art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "T",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-oil-pastel",
+   "name": "Oil Pastel",
+   "aka": [
+    "pastel crayon",
+    "oil pastel drawing"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Fine art & print",
+   "look": "Thick, waxy oil-pastel strokes: vivid blended colour, visible crayon texture and soft smudged skies on paper.",
+   "palette": [
+    "#F28C8C",
+    "#F6C85F",
+    "#6FB1C8",
+    "#3D5A80",
+    "#F4EBDD"
+   ],
+   "light": "n/a",
+   "grade": "waxy layered strokes, blended vivid colour",
+   "mood": [
+    "joyful",
+    "vivid",
+    "handmade",
+    "dreamy"
+   ],
+   "search": [
+    "oil pastel drawing",
+    "oil pastel art",
+    "oil pastel landscape",
+    "oil pastel sky drawing",
+    "oil pastel painting aesthetic"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-glass-render",
+   "name": "Glass Render",
+   "aka": [
+    "glassmorphism",
+    "frosted glass 3d"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Tech & future",
+   "look": "Frosted, translucent glass shapes in 3D, catching soft colour refractions and gentle highlights on pale backgrounds.",
+   "palette": [
+    "#E8EEF7",
+    "#B8C6F2",
+    "#F5C6E0",
+    "#7FD1E8",
+    "#1C2333"
+   ],
+   "light": "soft studio light with refractions",
+   "grade": "frosted translucency, soft colour refraction",
+   "mood": [
+    "sleek",
+    "calm",
+    "futuristic",
+    "delicate"
+   ],
+   "search": [
+    "glass 3d render",
+    "frosted glass 3d",
+    "glassmorphism 3d render",
+    "translucent glass shapes render",
+    "3d glass abstract art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-frutiger-aero",
+   "name": "Frutiger Aero",
+   "aka": [
+    "aero",
+    "2000s glossy tech"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Tech & future",
+   "look": "Glossy 2000s tech optimism: aqua skies, fresh greens, water-drop sheen and glassy bubbles of light.",
+   "palette": [
+    "#5BC0EB",
+    "#9BE564",
+    "#FFFFFF",
+    "#2E86C1",
+    "#D7F9FF"
+   ],
+   "light": "bright sky, glossy highlights",
+   "grade": "glossy, saturated aqua and green",
+   "mood": [
+    "optimistic",
+    "fresh",
+    "nostalgic",
+    "clean"
+   ],
+   "search": [
+    "frutiger aero nature",
+    "frutiger aero aesthetic",
+    "glossy aqua bubbles aesthetic",
+    "2000s glossy sky aesthetic",
+    "aero glass aesthetic"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-golden-hour",
+   "name": "Golden Hour",
+   "aka": [
+    "magic hour",
+    "sunset light"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Warm & classic",
+   "look": "Low sun from behind or the side: honey-gold light, long soft shadows, glowing hair and rim light, gentle haze.",
+   "palette": [
+    "#F6C15B",
+    "#E8964A",
+    "#B5653A",
+    "#FBE7C2",
+    "#4A3527"
+   ],
+   "light": "low sun, backlight, rim light",
+   "grade": "warm gold highlights, soft lifted shadows",
+   "mood": [
+    "warm",
+    "hopeful",
+    "romantic",
+    "calm"
+   ],
+   "search": [
+    "golden hour photography",
+    "golden hour portrait photography",
+    "golden hour light aesthetic",
+    "sunset backlight photography",
+    "warm golden sunlight photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  },
+  {
+   "id": "v3-flat-vector",
+   "name": "Flat Vector",
+   "aka": [
+    "flat illustration",
+    "explainer art"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Illustrated",
+   "look": "Clean flat illustration: simple shapes, no outlines or few, flat fills in a tidy palette, the explainer-video look.",
+   "palette": [
+    "#2D3047",
+    "#419D78",
+    "#E0A458",
+    "#FFDBB5",
+    "#F2F2F2"
+   ],
+   "light": "no light, flat fills",
+   "grade": "flat colour, no texture",
+   "mood": [
+    "clear",
+    "modern",
+    "friendly",
+    "calm"
+   ],
+   "search": [
+    "flat vector illustration",
+    "flat design illustration scene",
+    "minimal flat illustration landscape",
+    "flat vector art people",
+    "geometric flat illustration art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-light-academia",
+   "name": "Light Academia",
+   "aka": [
+    "classic light",
+    "marble and books"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Light & soft",
+   "look": "Cream, ivory and soft brown in clear daylight: old books, marble, linen and sunlit stone, calm and classical.",
+   "palette": [
+    "#F4EBDD",
+    "#D9C7A7",
+    "#A98B67",
+    "#FFFFFF",
+    "#6E5A45"
+   ],
+   "light": "window daylight, soft sun",
+   "grade": "warm creams, lifted and soft",
+   "mood": [
+    "calm",
+    "classic",
+    "studious",
+    "gentle"
+   ],
+   "search": [
+    "light academia aesthetic",
+    "light academia photography",
+    "cream marble sunlight aesthetic",
+    "classical library sunlight photography",
+    "light academia books sunlight"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-y2k-digicam",
+   "name": "Y2K Digicam",
+   "aka": [
+    "digicam",
+    "2000s point and shoot"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Texture & era",
+   "look": "Early-2000s digital camera: on-camera flash, blown highlights, cool blue cast, soft noise and slightly low resolution.",
+   "palette": [
+    "#C9D6E8",
+    "#7F9CC0",
+    "#F2F2F2",
+    "#2B2B33",
+    "#E6B8C8"
+   ],
+   "light": "on-camera flash, mixed room light",
+   "grade": "cool digital cast, clipped highlights, noise",
+   "mood": [
+    "candid",
+    "playful",
+    "nostalgic",
+    "raw"
+   ],
+   "search": [
+    "y2k digicam photos",
+    "digital camera aesthetic 2000s",
+    "early 2000s point and shoot photography",
+    "digicam flash photography",
+    "2000s digital camera photos"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   },
+   "tier": "niche"
+  },
+  {
+   "id": "v3-vaporwave",
+   "name": "Vaporwave",
+   "aka": [
+    "aesthetic 90s",
+    "retro computer dream"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Tech & future",
+   "look": "Pink, teal and lilac 90s computer dream: marble busts, palm trees, grids and glossy gradients, soft and surreal.",
+   "palette": [
+    "#FF71CE",
+    "#01CDFE",
+    "#05FFA1",
+    "#B967FF",
+    "#FFFB96"
+   ],
+   "light": "flat glow, no real light",
+   "grade": "pastel neon gradients",
+   "mood": [
+    "dreamy",
+    "ironic",
+    "nostalgic",
+    "strange"
+   ],
+   "search": [
+    "vaporwave aesthetic art",
+    "vaporwave statue art",
+    "vaporwave landscape art",
+    "vaporwave pink teal aesthetic",
+    "retro 90s vaporwave art"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-halation-night",
+   "name": "Halation Night",
+   "aka": [
+    "cinestill",
+    "800t"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Dark & low-key",
+   "look": "Night on tungsten film: red-orange halos glowing around every light, warm skin, teal shadows and soft grain.",
+   "palette": [
+    "#0E1A24",
+    "#D9442B",
+    "#F2A541",
+    "#2E5A6B",
+    "#F7E3C6"
+   ],
+   "light": "streetlights, neon, tungsten",
+   "grade": "red halation, teal shadows, grain",
+   "mood": [
+    "cinematic",
+    "nocturnal",
+    "warm",
+    "intimate"
+   ],
+   "search": [
+    "cinestill 800t photography",
+    "cinestill night photography",
+    "film halation night photography",
+    "cinestill 800t street photography",
+    "35mm night film photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "W",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-cross-processed",
+   "name": "Cross-Processed",
+   "aka": [
+    "xpro",
+    "lomo colour"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Texture & era",
+   "look": "Film developed in the wrong chemicals: acid yellow-green highlights, magenta-blue shadows, punchy contrast and grain.",
+   "palette": [
+    "#D7E34B",
+    "#7CC47F",
+    "#C2378C",
+    "#2B3A8C",
+    "#F5F0D0"
+   ],
+   "light": "hard daylight",
+   "grade": "yellow-green highs, magenta shadows, high contrast",
+   "mood": [
+    "wild",
+    "loud",
+    "retro",
+    "playful"
+   ],
+   "search": [
+    "cross processed film photography",
+    "cross processing photography",
+    "lomography cross process",
+    "cross processed slide film photography",
+    "xpro film photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "N",
+    "finish": "T",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-colour-block",
+   "name": "Colour Block",
+   "aka": [
+    "solid colour set",
+    "bold editorial"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Colour-led",
+   "look": "Bold flat colour everywhere: one saturated backdrop, a subject in a matching or clashing colour, clean and graphic.",
+   "palette": [
+    "#FF5A36",
+    "#2E5BFF",
+    "#FFD400",
+    "#00A676",
+    "#F5F5F5"
+   ],
+   "light": "even studio light, crisp shadows",
+   "grade": "saturated flat colour, clean",
+   "mood": [
+    "bold",
+    "playful",
+    "confident",
+    "fresh"
+   ],
+   "search": [
+    "solid color background editorial photography",
+    "bold color background photography",
+    "colorful minimal photography",
+    "monochrome color set design photography",
+    "color block editorial photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "N",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-surreal-dreamscape",
+   "name": "Surreal Dreamscape",
+   "aka": [
+    "dreamcore",
+    "impossible scenes"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Blur & abstract",
+   "look": "Impossible but calm scenes: doors in the sky, stairs into clouds, rooms full of water, in soft pastel light.",
+   "palette": [
+    "#BFD7EA",
+    "#F7D6E0",
+    "#FFF1C1",
+    "#8FA7C9",
+    "#FFFFFF"
+   ],
+   "light": "soft even light, no harsh shadows",
+   "grade": "pastel, lifted, smooth",
+   "mood": [
+    "dreamy",
+    "strange",
+    "calm",
+    "wonder"
+   ],
+   "search": [
+    "surreal photography",
+    "dreamcore aesthetic",
+    "surreal dreamscape art",
+    "surreal landscape photography",
+    "dreamy surreal photo manipulation"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "niche"
+  },
+  {
+   "id": "v3-anamorphic",
+   "name": "Anamorphic Widescreen",
+   "aka": [
+    "anamorphic",
+    "big-screen flare"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Camera & optics",
+   "look": "Big-screen cinema look: long blue horizontal lens flares, oval out-of-focus lights, wide frames and deep contrast.",
+   "palette": [
+    "#0A1220",
+    "#2F6BFF",
+    "#9CC9FF",
+    "#F2B36B",
+    "#1C2A3A"
+   ],
+   "light": "practical lights, flares, night or dusk",
+   "grade": "cool blacks, blue streak flares",
+   "mood": [
+    "epic",
+    "cinematic",
+    "cool",
+    "dramatic"
+   ],
+   "search": [
+    "anamorphic lens flare photography",
+    "anamorphic cinematography",
+    "anamorphic bokeh",
+    "blue lens flare cinematic",
+    "cinematic widescreen night"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "D",
+    "temp": "C",
+    "finish": "C",
+    "medium": "P",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-low-poly",
+   "name": "Low-Poly 3D",
+   "aka": [
+    "polygon art",
+    "faceted 3D"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Tech & future",
+   "look": "3D worlds made of flat triangles: faceted mountains, trees and water in smooth gradient colour, clean and calm.",
+   "palette": [
+    "#264653",
+    "#2A9D8F",
+    "#E9C46A",
+    "#F4A261",
+    "#E76F51"
+   ],
+   "light": "soft directional light, faceted shading",
+   "grade": "smooth gradients, clean edges",
+   "mood": [
+    "calm",
+    "techy",
+    "playful",
+    "clean"
+   ],
+   "search": [
+    "low poly landscape",
+    "polygon art landscape",
+    "low poly 3d landscape illustration",
+    "low poly mountains",
+    "low poly scene"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "L"
+   }
+  },
+  {
+   "id": "v3-city-pop",
+   "name": "City Pop",
+   "aka": [
+    "80s japan illustration",
+    "summer pop"
+   ],
+   "lean": "fem",
+   "crossover": true,
+   "family": "Illustrated",
+   "look": "80s Japanese pop illustration: flat swimming-pool blues, palm shadows, pink skies, clean buildings and sunny calm.",
+   "palette": [
+    "#27A9E1",
+    "#F7A1C4",
+    "#FFE66D",
+    "#FFFFFF",
+    "#2B5876"
+   ],
+   "light": "flat bright sun",
+   "grade": "clean flat colour, airbrushed skies",
+   "mood": [
+    "sunny",
+    "nostalgic",
+    "breezy",
+    "cool"
+   ],
+   "search": [
+    "city pop art",
+    "80s japanese illustration",
+    "city pop aesthetic illustration",
+    "hiroshi nagai art",
+    "eizin suzuki illustration"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "L",
+    "temp": "C",
+    "finish": "C",
+    "medium": "I",
+    "energy": "H"
+   }
+  },
+  {
+   "id": "v3-clean-bw",
+   "name": "Clean Black & White",
+   "aka": [
+    "fine-art monochrome",
+    "minimal b&w"
+   ],
+   "lean": "masc",
+   "crossover": true,
+   "family": "Cool & clean",
+   "look": "Calm fine-art black and white: smooth greys, clean shapes, lots of space and soft light, no grit or heavy grain.",
+   "palette": [
+    "#0F0F0F",
+    "#4A4A4A",
+    "#8C8C8C",
+    "#D0D0D0",
+    "#FAFAFA"
+   ],
+   "light": "soft daylight, gentle contrast",
+   "grade": "smooth tonal greys, no grain",
+   "mood": [
+    "calm",
+    "elegant",
+    "timeless",
+    "quiet"
+   ],
+   "search": [
+    "minimalist black and white photography",
+    "fine art black and white photography",
+    "clean black and white portrait",
+    "black and white minimal architecture photography",
+    "monochrome fine art photography"
+   ],
+   "new": true,
+   "axes": {
+    "tone": "M",
+    "temp": "N",
+    "finish": "C",
+    "medium": "P",
+    "energy": "L"
+   },
+   "tier": "core"
+  }
+ ],
+ "axes_help": "tone D dark/L light/M mid; temp W warm/C cool/N neutral; finish C clean/T textured; medium P photo/I illustrated; energy L calm/H intense",
+ "tier_help": {
+  "core": "a style most creators are likely to pick: the deck opens on these",
+  "niche": "kept, but shown only near the end of the explore phase (after swipe 32)",
+  "(none)": "normal"
+ }
+}

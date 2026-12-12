@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Build Out</title>
+<meta name="description" content="Find the look of your B-roll, then get hundreds of images and videos in that look. Free, runs on your computer with Codex.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--panel:#111116;--ink:#f3eee6;--dim:#9a948a;--line:rgba(243,238,230,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif}
+a{color:var(--ink)}
+.strip{position:fixed;inset:0;overflow:hidden;z-index:0;opacity:.32;mask-image:linear-gradient(90deg,#000 0,transparent 30%,transparent 70%,#000 100%)}
+.strip .col{position:absolute;top:0;width:15vw;display:flex;flex-direction:column;gap:12px;animation:up 70s linear infinite}
+.strip .col:nth-child(2n){animation-duration:90s;animation-direction:reverse}
+.strip img{width:100%;border-radius:10px;display:block}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:12vh 24px 80px;text-align:center}
+h1{font:400 clamp(52px,8vw,96px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 18px}
+.lead{color:var(--dim);font-size:20px;max-width:34ch;margin:0 auto 40px}
+.card{background:rgba(17,17,22,.86);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:left;margin:0 0 22px}
+.card h2{font:500 15px "Inter Tight";color:var(--dim);margin:0 0 12px;letter-spacing:.02em}
+.line{font:14px/1.5 ui-monospace,Menlo,monospace;background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;word-break:break-word}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button,.ghost{font:500 15px "Inter Tight";border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+button{background:var(--ink);color:#0b0b0e;border:0}
+.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+ol{margin:0;padding-left:22px;color:var(--dim)} ol b{color:var(--ink);font-weight:500}
+li{margin:0 0 8px}
+.small{color:var(--dim);font-size:14px;margin:0}
+footer{color:var(--dim);font-size:14px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="strip" id="strip" aria-hidden="true"></div>
+<main>
+  <h1>Style Build Out</h1>
+  <p class="lead">Swipe through real styles, find the look of your B-roll, then get hundreds of images and videos in that look.</p>
+
+  <div class="card">
+    <h2>PASTE THIS INTO CODEX</h2>
+    <div class="line" id="line">Read https://github.com/KallawayContent/style-build-out/blob/main/AGENTS.md and follow it to install the Style Build Out on this computer and open it.</div>
+    <div class="btns"><button id="copy">Copy</button><a class="ghost" href="https://openai.com/codex/" target="_blank" rel="noopener">What is Codex?</a><a class="ghost" href="https://github.com/KallawayContent/style-build-out" target="_blank" rel="noopener">See the code</a></div>
+  </div>
+
+  <div class="card">
+    <h2>WHAT HAPPENS</h2>
+    <ol>
+      <li><b>Codex installs it</b> on your computer and opens it in your browser. Free, no account.</li>
+      <li><b>You swipe.</b> Keep what you like, trash the rest. The deck learns your look as you go.</li>
+      <li><b>You build your assets.</b> Tell it what your videos are about. It finds 300 images and videos in your styles, with no words on them.</li>
+      <li><b>You download them</b> in one zip, and send your style to ChatGPT for shot lists, more searches and tags for an AI editor.</li>
+    </ol>
+  </div>
+  <p class="small">Runs on your own computer with your own internet connection. Mac tested; Windows and Linux should work.</p>
+  <footer><a href="../">kallawayai.com</a></footer>
+</main>
+<script src="thumbs.js"></script>
+<script>
+const T = (window.INTRO_THUMBS || []).slice(0, 48), cols = 6, s = document.getElementById('strip');
+for (let c = 0; c < cols; c++) {
+  const col = document.createElement('div'); col.className = 'col'; col.style.left = (c * 17) + 'vw';
+  const mine = T.filter((_, i) => i % cols === c); [...mine, ...mine].forEach(u => { const im = new Image(); im.src = u; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; col.appendChild(im); });
+  s.appendChild(col);
+}
+document.getElementById('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('line').textContent); e.target.textContent = 'Copied'; }
+  catch (err) { e.target.textContent = 'Select the line and copy it'; }
+  setTimeout(() => e.target.textContent = 'Copy', 2000);
+});
+</script>
+</body>
+</html>

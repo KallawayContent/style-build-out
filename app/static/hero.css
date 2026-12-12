@@ -1,0 +1,146 @@
+/* INTRO ROUND 2: five intro designs, ?hero=1..5. New headline fonts (no serif: "I don't like the font"),
+   calmer backgrounds (less noise than the walls). */
+#intro[data-hero] .wall,#intro[data-hero] .floaty{display:none}
+#intro[data-hero]::after{background:none}
+#intro[data-hero] h1{letter-spacing:-.035em;line-height:.95}
+#intro[data-hero] .sub{color:rgba(243,238,230,.72)}
+
+/* 1. calm columns: Inter Tight bold; a warm grey room; two neat columns at the sides, slow */
+#intro[data-hero="1"]{background:radial-gradient(ellipse 70% 80% at 50% 45%,#2a2730 0%,#18161c 60%,#0f0e12 100%)}
+#intro[data-hero="1"] h1{font:700 clamp(54px,6.6vw,100px)/.95 var(--sans);letter-spacing:-.045em}
+.h1cols{position:absolute;inset:0;pointer-events:none}
+.h1col{position:absolute;top:0;width:min(220px,15vw);display:flex;flex-direction:column;gap:18px;animation:h1up 70s linear infinite}
+.h1col.l{left:6vw}
+.h1col.r{right:6vw;animation-direction:reverse;animation-duration:80s}
+.h1col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);opacity:.9}
+@keyframes h1up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.h1cols::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f0e12 0%,rgba(15,14,18,0) 18%,rgba(15,14,18,0) 82%,#0f0e12 100%)}
+
+/* 2. one picture at a time: Bricolage Grotesque; full screen, slow push-in, soft cross-fade */
+#intro[data-hero="2"] h1{font:700 clamp(56px,7vw,108px)/.92 "Bricolage Grotesque",var(--sans);letter-spacing:-.045em;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+#intro[data-hero="2"] .sub{color:rgba(255,255,255,.85);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.h2show{position:absolute;inset:0;pointer-events:none;background:#000}
+.h2show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:h2fade calc(var(--n) * 3.5s) linear infinite}
+@keyframes h2fade{0%{opacity:0;transform:scale(1.02)}4%{opacity:1}12.5%{opacity:1}17%{opacity:0;transform:scale(1.1)}100%{opacity:0;transform:scale(1.1)}}
+#intro[data-hero="2"]::after{background:radial-gradient(ellipse 42% 50% at 50% 50%,rgba(0,0,0,.72) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.3) 100%)}
+
+/* 3. the product itself: Space Grotesk; the title at the left, a small deck that keeps and trashes at the right */
+#intro[data-hero="3"]{flex-direction:row;gap:7vw;background:radial-gradient(ellipse 70% 80% at 60% 50%,#1f1d24 0%,#101013 70%)}
+#intro[data-hero="3"] .intro-card{align-items:flex-start;text-align:left;max-width:560px}
+#intro[data-hero="3"] h1{font:600 clamp(52px,6vw,92px)/.95 "Space Grotesk",var(--sans);letter-spacing:-.045em}
+#intro[data-hero="3"] .sub{margin-left:0}
+#intro[data-hero="3"] .fields input{text-align:left}
+.h3deck{position:relative;width:min(300px,24vw);aspect-ratio:3/4;flex:none}
+.h3card{position:absolute;inset:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.85);transition:transform .7s cubic-bezier(.45,0,.2,1),opacity .7s}
+.h3card img{width:100%;height:100%;object-fit:cover;display:block}
+.h3card:nth-last-child(2){transform:scale(.95) translateY(14px)}
+.h3card:nth-last-child(3){transform:scale(.9) translateY(28px);opacity:.7}
+.h3card b{position:absolute;top:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;opacity:0;transition:opacity .2s}
+.h3card .ok{right:16px;background:#5fd38d;color:#06140c}
+.h3card .no{left:16px;background:#ff5d5d;color:#1a0505}
+.h3card.keep{transform:translateX(70%) rotate(14deg);opacity:0}
+.h3card.trash{transform:translateX(-70%) rotate(-14deg);opacity:0}
+.h3card.keep .ok,.h3card.trash .no{opacity:1}
+
+/* 4. colour only: Syne; slow washes of the styles' colours, no pictures */
+#intro[data-hero="4"]{background:#0b0a0e}
+#intro[data-hero="4"] h1{font:700 clamp(50px,6.4vw,98px)/.98 "Syne",var(--sans);letter-spacing:-.035em}
+.h4wash{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.h4wash i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen}
+.h4wash i:nth-child(1){left:-12vmax;top:-18vmax;animation:h4a 26s ease-in-out infinite alternate,h4c1 30s linear infinite}
+.h4wash i:nth-child(2){right:-16vmax;top:-6vmax;animation:h4b 32s ease-in-out infinite alternate,h4c2 36s linear infinite}
+.h4wash i:nth-child(3){left:10vw;bottom:-28vmax;animation:h4b 30s ease-in-out infinite alternate-reverse,h4c3 40s linear infinite}
+.h4wash i:nth-child(4){right:8vw;bottom:-24vmax;width:40vmax;height:40vmax;animation:h4a 34s ease-in-out infinite alternate-reverse,h4c1 44s linear infinite reverse}
+@keyframes h4a{to{transform:translate(14vw,10vh) scale(1.15)}}
+@keyframes h4b{to{transform:translate(-12vw,8vh) scale(.9)}}
+@keyframes h4c1{0%,100%{background:#2f5a3e}33%{background:#c98a2e}66%{background:#7a2b52}}
+@keyframes h4c2{0%,100%{background:#c26a2a}33%{background:#2a4f7a}66%{background:#3e7a5c}}
+@keyframes h4c3{0%,100%{background:#5a3f8c}33%{background:#b94a3c}66%{background:#d8b06a}}
+#intro[data-hero="4"]::after{background:radial-gradient(ellipse 40% 45% at 50% 50%,rgba(11,10,14,.55),rgba(11,10,14,0) 100%)}
+
+/* 5. light and editorial: Inter Tight on a cream page, dark type, one slow strip of pictures along the bottom */
+#intro[data-hero="5"]{background:#efe9df;color:#15130f;align-items:flex-start;padding-top:12vh}
+#intro[data-hero="5"] h1{font:600 clamp(56px,7vw,110px)/.92 var(--sans);letter-spacing:-.055em;color:#15130f}
+#intro[data-hero="5"] .sub{color:#5d564c}
+#intro[data-hero="5"] .fields input{background:#fff;color:#15130f;border-color:rgba(21,19,15,.16)}
+#intro[data-hero="5"] .fields input::placeholder{color:#9a9184}
+#intro[data-hero="5"] .cta{background:#15130f;color:#efe9df}
+.h5strip{position:absolute;left:0;right:0;bottom:4vh;height:min(190px,21vh);overflow:hidden;pointer-events:none}
+.h5strip div{display:flex;gap:14px;height:100%;width:max-content;animation:h5go 60s linear infinite}
+.h5strip img{height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+@keyframes h5go{to{transform:translateX(-50%)}}
+#intro[data-hero] .sub{font-size:18px}
+
+/* ROUND 3: 6, 7, 8 = the swipe deck of design 3, less dark (the page takes the top card's colour), more going on */
+#intro[data-hero="6"],#intro[data-hero="7"],#intro[data-hero="8"]{--mid:#3a3440;--glow:#e8d6be;--panel:#4a4252}
+.hdeck{position:relative}
+.hcard{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);transition:transform .75s cubic-bezier(.45,0,.2,1),opacity .75s}
+.hcard img{width:100%;height:100%;object-fit:cover;display:block}
+.hcard em{position:absolute;left:14px;bottom:14px;font:600 13px var(--sans);font-style:normal;color:#fff;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);padding:6px 11px;border-radius:999px}
+.hcard b{position:absolute;top:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s}
+.hcard .ok{right:14px;background:#5fd38d;color:#06140c}
+.hcard .no{left:14px;background:#ff5d5d;color:#1a0505}
+.hcard:nth-last-child(2){transform:scale(.95) translateY(14px)}
+.hcard:nth-last-child(3){transform:scale(.9) translateY(28px);opacity:.75}
+.hcard.keep{transform:translateX(75%) rotate(14deg);opacity:0}
+.hcard.trash{transform:translateX(-75%) rotate(-14deg);opacity:0}
+.hcard.keep .ok,.hcard.trash .no{opacity:1;transform:scale(1)}
+
+/* 6. design 3, more alive (Space Grotesk) */
+#intro[data-hero="6"]{flex-direction:row;gap:7vw;background:#2a2630}
+#intro[data-hero="6"] .intro-card{align-items:flex-start;text-align:left;max-width:560px}
+#intro[data-hero="6"] h1{font:600 clamp(54px,6.2vw,96px)/.95 "Space Grotesk",var(--sans);letter-spacing:-.045em}
+#intro[data-hero="6"] h1 .acc{color:var(--glow);transition:color 1s}
+#intro[data-hero="6"] .sub{margin-left:0;color:rgba(255,255,255,.82)}
+#intro[data-hero="6"] .fields input{text-align:left;background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.18)}
+.h6bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.h6bg img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(70px) saturate(1.45) brightness(.95);opacity:0;transition:opacity 1.2s ease}
+.h6bg img.on{opacity:1}
+.h6bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 30% 50%,rgba(10,9,12,.45),rgba(10,9,12,.05) 75%)}
+.h6right{display:flex;flex-direction:column;align-items:center;gap:26px;flex:none;z-index:2}
+.h6right .hdeck{width:min(320px,24vw);aspect-ratio:3/4}
+.h6board{display:flex;flex-direction:column;align-items:center;gap:9px;min-height:96px}
+.h6board small{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.h6thumbs{display:flex;gap:6px;height:44px}
+.h6thumbs img{width:34px;height:44px;object-fit:cover;border-radius:7px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transform:translateY(-30px) scale(.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.h6thumbs img.in{transform:none;opacity:1}
+.h6name{font:600 17px "Space Grotesk",var(--sans);letter-spacing:-.01em;transition:opacity .18s,transform .18s}
+.h6name.swap{opacity:0;transform:translateY(4px)}
+
+/* 7. the app in a phone (Satoshi) */
+#intro[data-hero="7"]{flex-direction:row;gap:8vw;background:radial-gradient(ellipse 80% 90% at 20% 10%,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),var(--mid);transition:background-color 1s}
+#intro[data-hero="7"] .intro-card{align-items:flex-start;text-align:left;max-width:540px}
+#intro[data-hero="7"] h1{font:700 clamp(56px,6.4vw,100px)/.95 "Satoshi",var(--sans);letter-spacing:-.04em}
+#intro[data-hero="7"] .sub{margin-left:0;color:rgba(255,255,255,.82)}
+#intro[data-hero="7"] .fields input{text-align:left;background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.2)}
+.h7phone{flex:none;width:min(300px,22vw);aspect-ratio:9/19.2;border-radius:48px;background:#0b0b0d;padding:11px;box-shadow:0 60px 110px -40px rgba(0,0,0,.75),inset 0 0 0 2px #2c2c31;z-index:2}
+.h7screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#151418;display:flex;flex-direction:column;padding:50px 14px 20px}
+.h7screen::before{content:"";position:absolute;top:11px;left:50%;width:84px;height:25px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.h7top{display:flex;justify-content:space-between;font:600 12px "Satoshi",var(--sans);color:rgba(255,255,255,.75);padding:0 4px}
+.h7count{color:var(--glow);transition:color 1s}
+.h7screen .hdeck{flex:1;margin:14px 0 18px}
+.h7btns{display:flex;justify-content:center;gap:26px}
+.h7btns i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;border:2px solid;transition:transform .2s,background .2s,color .2s}
+.h7btns .no{color:#ff6b6b;border-color:#ff6b6b}
+.h7btns .ok{color:#5fd38d;border-color:#5fd38d}
+.h7btns .no.hit{background:#ff6b6b;color:#1a0505;transform:scale(1.14)}
+.h7btns .ok.hit{background:#5fd38d;color:#06140c;transform:scale(1.14)}
+.h7screen .hcard{border-radius:16px}
+.h7screen .hcard em{font-size:12px}
+
+/* 8. split screen (Clash Display) */
+#intro[data-hero="8"]{justify-content:flex-start;background:var(--panel);transition:background-color 1s}
+#intro[data-hero="8"] .intro-card{width:50%;max-width:none;align-items:flex-start;text-align:left;padding:0 5vw 0 7vw}
+#intro[data-hero="8"] h1{font:600 clamp(56px,6.4vw,104px)/.95 "Clash Display",var(--sans);letter-spacing:-.025em}
+#intro[data-hero="8"] .sub{margin-left:0;color:rgba(255,255,255,.85)}
+#intro[data-hero="8"] .fields{width:min(380px,36vw)}
+#intro[data-hero="8"] .fields input{text-align:left;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.22)}
+.h8deck{position:absolute;top:0;right:0;bottom:0;width:50%;overflow:hidden}
+.h8deck .hcard{border-radius:0;box-shadow:none}
+.h8deck .hcard:nth-last-child(2),.h8deck .hcard:nth-last-child(3){transform:none;opacity:1}
+.h8deck .hcard.keep{transform:translateX(60%) rotate(8deg);opacity:0}
+.h8deck .hcard.trash{transform:translateX(-60%) rotate(-8deg);opacity:0}
+.h8deck .hcard em{left:28px;bottom:26px;font:500 clamp(28px,2.6vw,40px) "Clash Display",var(--sans);background:none;backdrop-filter:none;padding:0;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.h8deck .hcard b{top:50%;width:84px;height:84px;font-size:38px;margin-top:-42px}
+.h8deck .hcard .ok{right:auto;left:50%;margin-left:-42px}
+.h8deck .hcard .no{left:50%;margin-left:-42px}

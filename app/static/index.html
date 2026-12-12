@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aesthetic Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Space+Grotesk:wght@500;600&family=Syne:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&f[]=clash-display@500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 0. intro: a centred title over a slow tilted wall of real pieces -->
+<section id="intro" class="screen on">
+  <div class="wall" id="drift" aria-hidden="true"></div>
+  <div class="intro-card">
+    <h1>Create your<br>aesthetic.</h1>
+    <p class="sub">Swipe through styles, and we build your style from the ones you save.</p>
+    <div class="fields">
+      <input id="name" autocomplete="off" placeholder="Your name" aria-label="Your name">
+    </div>
+    <button class="cta" id="start">Start</button>
+  </div>
+</section>
+
+<!-- 2. gather: the pieces fly into one pile in the middle -->
+<section id="gather" class="screen">
+  <div class="pile" id="pile"></div>
+  <div class="gather-text">
+    <h2>Pulling <b id="gcount">0</b> of 100 pieces</h2>
+    <p class="gnow" id="gsub">&nbsp;</p>
+  </div>
+</section>
+
+<!-- 3. swipe: ONE column in the middle: one line at the top (the count + a thin bar), the card, the kept pieces right
+     under it, the buttons. After swipe 50 a short card says "Now building out your styles". -->
+<section id="swipe" class="screen">
+  <div class="stage">
+    <div class="deck-top"><div class="prog" id="counter"><span class="ptext" id="ptext">1 / 100</span><span class="pbar"><i id="pfill"></i></span></div><button class="ctl done" id="finish" hidden>See my aesthetic</button></div>
+    <div class="deck" id="deck"><div class="coach" id="coach" aria-hidden="true"><span><kbd>←</kbd> Trash</span><span>Keep <kbd>→</kbd></span></div>
+      <div class="shift" id="shift" aria-live="polite"><p class="sk">50 styles explored</p><h2><span><i>Now building out</i></span><span><i>your styles</i></span></h2><div class="schips" id="schips"></div></div></div>
+    <div class="strip" id="kept"></div>
+    <div class="controls">
+      <button class="ctl back" id="undo" title="Go back one card (Z)"><span class="ic">↩</span><span>Back</span></button>
+      <button class="ctl no" id="no" title="Trash: left arrow key"><kbd>←</kbd><span>Trash</span></button>
+      <button class="ctl yes" id="yes" title="Keep: right arrow key"><span>Keep</span><kbd>→</kbd></button>
+    </div>
+    <!-- the right side; keys 1-5 switch it -->
+    <aside class="sidep" id="sidep" aria-hidden="true"></aside>
+  </div>
+</section>
+
+<!-- 4. DNA: the kept pieces grouped by style -->
+<section id="dna" class="screen">
+  <div class="dna2">
+    <div class="dna2-head">
+      <p class="kicker">Your aesthetic</p>
+      <h1 id="dnaname"></h1>
+      <p class="dna2-line" id="dnaline"></p>
+      <div class="dna2-actions">
+        <button class="cta" id="more">Build my aesthetic assets</button>
+        <button class="ghost" id="swipemore" hidden>Keep swiping</button>
+      </div>
+      <div class="dna2-links"><button class="tlink" id="save">Save my profile</button><button class="tlink" id="again">Start over</button></div>
+      <label class="testrun" id="testrunl" hidden><input type="checkbox" id="testrun"> Test run: 10% of the full build (30 pieces, 4 searches).</label>
+      <p class="saved" id="saved"></p>
+    </div>
+    <div class="dna2-groups" id="dnagroups"></div>
+  </div>
+  <div hidden><div id="dnaaxes"></div><div id="bigpal"></div><div id="rank"></div><div id="mosaic"></div><button id="resort"></button></div>
+</section>
+
+<!-- 4b. your topic: asked before the asset build. Half of the assets = the look on its own, half = the look in the topic. -->
+<section id="topic" class="screen">
+  <div class="topic-card">
+    <p class="kicker">One more step</p>
+    <h1>What are your videos about?</h1>
+    <p class="sub">Half of your assets will be your look on its own. The other half will be your look in your topic.</p>
+    <input id="topicin" autocomplete="off" placeholder="For example: tech and AI" aria-label="What are your videos about?">
+    <div class="tsugs" id="tsugs">
+      <button data-t="Tech &amp; AI">Tech &amp; AI</button><button data-t="Business &amp; money">Business &amp; money</button><button data-t="Fitness">Fitness</button>
+      <button data-t="Travel">Travel</button><button data-t="Food">Food</button><button data-t="Fashion &amp; beauty">Fashion &amp; beauty</button>
+      <button data-t="Self-improvement">Self-improvement</button><button data-t="Music">Music</button><button data-t="Cars">Cars</button><button data-t="Real estate">Real estate</button>
+    </div>
+    <div class="tacts"><button class="ghost" id="tback">Back</button><button class="ghost" id="tskip">Skip: only my look</button><button class="cta" id="tgo">Find my assets</button></div>
+  </div>
+</section>
+
+<!-- 5. more like these -->
+<section id="morescr" class="screen">
+  <div class="more-head">
+    <div>
+      <h2 id="mtitle">Building your assets: <b id="mcount">0</b> pieces</h2>
+      <p class="sub" id="msub">Deeper searches in the looks you kept the most.</p>
+      <div class="chips" id="mchips"></div>
+    </div>
+    <div class="more-actions" id="mactions" hidden>
+      <div class="seg" id="mfilter">
+        <button aria-pressed="true" data-f="all">All</button>
+        <button aria-pressed="false" data-f="video">Videos <span id="mvid">0</span></button>
+        <button aria-pressed="false" data-f="still">Stills</button>
+        <button aria-pressed="false" data-f="topic" id="mtopicf" hidden>Your topic <span id="mtop">0</span></button>
+      </div>
+      <button class="ghost" id="msort">Sort by colour</button>
+      <button class="ghost" id="mback">Back</button>
+      <button class="ghost" id="msave">Save to my profile</button>
+      <button class="ghost" id="mai" title="Your style for ChatGPT and Codex: your styles, many more searches, and how to tag what it finds">Send to ChatGPT</button>
+      <button class="cta" id="mdl">Download my assets</button>
+    </div>
+  </div>
+  <div class="mprog" id="mprog" hidden><div class="mphead"><b id="mpct">0%</b><span id="mprogt"></span><em id="mprogs"></em></div><u><s id="mbar"></s></u></div>
+  <p class="mhint" id="mhint" hidden>Click a piece to see it big. The ✕ in its corner removes it, and the next best one takes its place.</p>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<!-- a piece shown big -->
+<div class="gptpanel" id="gptpanel" hidden>
+  <div class="gptcard" role="dialog" aria-labelledby="gpth">
+    <h3 id="gpth">Your style is copied</h3>
+    <p>Open ChatGPT and paste it (⌘V). ChatGPT then knows the styles you kept, the searches to run, and how to tag your B-roll.</p>
+    <div class="gptbtns"><button class="cta" id="gptopen">Open ChatGPT</button><button class="ghost" id="gptcopy">Copy again</button><button class="ghost" id="gptclose">Close</button></div>
+    <p class="gptsmall"><b>Use Codex?</b> Paste it in Codex instead. Codex can run the searches and download the B-roll to your computer. The same file is in your Downloads: <span id="gptfile"></span></p>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lbnav" id="lbprev" aria-label="Previous">←</button>
+  <figure><div id="lbmedia"></div>
+    <figcaption id="lbbar"><span id="lbcap"></span><a id="lbpin" target="_blank" rel="noopener">Open on Pinterest</a><button class="ghost" id="lbremove">Remove from my assets</button></figcaption></figure>
+  <button class="lbnav" id="lbnext" aria-label="Next">→</button>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="intro/deck/cards.js"></script>
+<script src="hero.js"></script>
+</body>
+</html>
