@@ -10,7 +10,7 @@ Find the look of your B-roll, then get hundreds of images and videos in that loo
    Remove what you do not like, then download them all in one zip.
 4. **Send to ChatGPT.** One click copies your style for ChatGPT or Codex: the styles you kept, many more searches to run,
    and how to tag every file so an AI editor can pick the right B-roll for each line of your script. The same click saves
-   all your pieces in a folder in your Downloads ("Aesthetic assets - <your look>"), and the copied text names that folder:
+   all your pieces in a folder ("Aesthetic assets - <your look>") in the folder where your browser saves downloads (Downloads, unless you changed it), and the copied text names that folder:
    Codex can open every picture and video in it. ChatGPT cannot open a folder, so drag a few pictures into the chat with the paste.
 
 Everything runs on your own computer. No account, no paid API, nothing uploaded to a server.

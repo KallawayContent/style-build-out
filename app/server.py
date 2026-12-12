@@ -645,25 +645,72 @@ def _download(name, items, skill=""):
 
 # SEND TO CHATGPT SAVES THE FILES TOO: a page cannot attach files to ChatGPT, and ChatGPT cannot open a folder on the computer,
 # but Codex can. So the same pieces as the zip go into a plain FOLDER in Downloads, and the text for the AI names that folder.
-SAVE_DIR = Path(os.environ.get("SAVE_DIR") or (Path.home() / "Downloads"))
+SAVE_DIR = os.environ.get("SAVE_DIR")   # set = always this folder
 FOLDERS = {}              # profile name -> status of its folder save
 
 
-def _new_folder(title):
-    """A new folder "Aesthetic assets - <look>" in Downloads (a number after it if the name is taken). Downloads not writable
-    (a macOS privacy setting can block it): the folder goes in this tool's own folder instead."""
-    base = f"Aesthetic assets - {title}"
-    for root in (SAVE_DIR, ROOT / "My B-roll"):
+def _browser_downloads(ua):
+    """The folder where the user's browser saves downloads. Chrome, Edge, Brave, Arc: download.default_directory in the Preferences file of the profile
+    used last; Firefox: browser.download.dir in prefs.js; else (Safari, or nothing set) the standard Downloads folder."""
+    home, ua = Path.home(), ua or ""
+    tries = []
+    if "Firefox/" in ua:
+        for base in (home / "Library/Application Support/Firefox/Profiles", Path(os.environ.get("APPDATA", "")) / "Mozilla/Firefox/Profiles",
+                     home / ".mozilla/firefox"):
+            for f in base.glob("*/prefs.js") if str(base) and base.is_dir() else []:
+                try:
+                    s = f.read_text(errors="ignore")
+                    if re.search(r'user_pref\("browser\.download\.folderList",\s*2\)', s):
+                        m = re.search(r'user_pref\("browser\.download\.dir",\s*"((?:[^"\\]|\\.)*)"\)', s)
+                        if m:
+                            tries.append((f.stat().st_mtime, m.group(1).encode().decode("unicode_escape")))
+                except Exception:
+                    pass
+    elif "Chrome/" in ua:     # Chrome, Edge, Brave, Arc: the profile used last (Local State), else the Preferences file changed last
+        la = Path(os.environ.get("LOCALAPPDATA", ""))
+        names = ["Microsoft Edge"] if "Edg/" in ua else ["Google/Chrome", "BraveSoftware/Brave-Browser", "Arc/User Data"]
+        win = {"Microsoft Edge": "Microsoft/Edge/User Data", "Google/Chrome": "Google/Chrome/User Data",
+               "BraveSoftware/Brave-Browser": "BraveSoftware/Brave-Browser/User Data"}
+        lin = {"Microsoft Edge": "microsoft-edge", "Google/Chrome": "google-chrome", "BraveSoftware/Brave-Browser": "BraveSoftware/Brave-Browser"}
+        bases = [home / "Library/Application Support" / p for p in names]
+        bases += [la / win[p] for p in names if p in win] if str(la) not in ("", ".") else []
+        bases += [home / ".config" / lin[p] for p in names if p in lin]
+        for base in bases:
+            if not base.is_dir():
+                continue
+            last = None
+            try:
+                last = json.loads((base / "Local State").read_text(errors="ignore")).get("profile", {}).get("last_used")
+            except Exception:
+                pass
+            for f in base.glob("*/Preferences"):
+                try:
+                    d = (json.loads(f.read_text(errors="ignore")).get("download") or {}).get("default_directory")
+                    rank = 1e12 if f.parent.name == last else f.stat().st_mtime
+                    tries.append((rank, d or str(home / "Downloads")))
+                except Exception:
+                    pass
+    for _, d in sorted(tries, reverse=True):   # the profile used last
+        if d and os.path.isdir(d):
+            return Path(d)
+    return home / "Downloads"
+
+
+def _new_folder(title, base):
+    """A new folder "Aesthetic assets - <look>" in the browser's downloads folder (a number after it if the name is taken). That
+    folder not writable (a macOS privacy setting can block it): the folder goes in this tool's own folder instead."""
+    name = f"Aesthetic assets - {title}"
+    for root in (Path(base), ROOT / "My B-roll"):
         try:
             root.mkdir(parents=True, exist_ok=True)
-            p, n = root / base, 2
+            p, n = root / name, 2
             while p.exists():
-                p, n = root / f"{base} {n}", n + 1
+                p, n = root / f"{name} {n}", n + 1
             p.mkdir()
             return p
         except OSError:
             continue
-    raise OSError("no folder can be made in Downloads or in the app folder")
+    raise OSError("no folder can be made in the downloads folder or in the app folder")
 
 
 def _to_folder(st, items, skill, path):
@@ -866,7 +913,7 @@ class H(SimpleHTTPRequestHandler):
                 return self.send_json(st)
             title = re.sub(r"[^\w &'-]", "", str(body.get("title") or "my look"))[:40].strip() or "my look"
             try:
-                path = _new_folder(title)
+                path = _new_folder(title, SAVE_DIR or _browser_downloads(self.headers.get("User-Agent")))
             except OSError as e:
                 return self.send_json({"running": False, "error": str(e)}, 500)
             FOLDERS[name] = st = {"running": True, "total": len(items), "done": 0, "failed": 0, "path": str(path),

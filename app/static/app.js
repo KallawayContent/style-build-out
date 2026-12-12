@@ -1280,7 +1280,7 @@ function saveText(text, fn) {
 // a site cannot attach a file to ChatGPT, so the click copies the whole file (with a first line for ChatGPT) and shows a panel with
 // "Open ChatGPT". chatgpt.com/?q= is not documented and too short for the file.
 // THE FILES TOO: the same click
-// saves every piece in a folder in Downloads (api/folder), and the text names that folder: Codex can open it; ChatGPT cannot, so the
+// saves every piece in a folder in the browser's downloads folder (api/folder), and the text names that folder: Codex can open it; ChatGPT cannot, so the
 // panel says to drag a few pictures into the chat.
 const GPT = { text: '', poll: 0 };
 function gptText(folder) {
