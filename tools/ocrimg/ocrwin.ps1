@@ -43,17 +43,17 @@ foreach ($path in $args) {
         $stream = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($fs)
         $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
         $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
-        $W = [double]$bitmap.PixelWidth; $H = [double]$bitmap.PixelHeight
+        $imgW = [double]$bitmap.PixelWidth; $imgH = [double]$bitmap.PixelHeight
         $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
         foreach ($line in $result.Lines) {
             $x0 = [double]::MaxValue; $y0 = [double]::MaxValue; $x1 = 0.0; $y1 = 0.0
-            foreach ($w in $line.Words) {
-                $r = $w.BoundingRect; $rx = [double]$r.X; $ry = [double]$r.Y; $rw = [double]$r.Width; $rh = [double]$r.Height
+            foreach ($word in $line.Words) {   # (PowerShell names ignore case: a loop name must not match the width's name)
+                $r = $word.BoundingRect; $rx = [double]$r.X; $ry = [double]$r.Y; $rw = [double]$r.Width; $rh = [double]$r.Height
                 $x0 = [Math]::Min($x0, $rx); $y0 = [Math]::Min($y0, $ry)
                 $x1 = [Math]::Max($x1, $rx + $rw); $y1 = [Math]::Max($y1, $ry + $rh)
             }
             [double]$area = 0.0
-            if ($W -gt 0 -and $H -gt 0 -and $x1 -gt $x0) { $area = ($x1 - $x0) * ($y1 - $y0) / ($W * $H) }
+            if ($imgW -gt 0 -and $imgH -gt 0 -and $x1 -gt $x0) { $area = ($x1 - $x0) * ($y1 - $y0) / ($imgW * $imgH) }
             $items += '[' + ([string]$line.Text | ConvertTo-Json -Compress) + ', 1.0, ' + $area.ToString('0.######', $inv) + ']'
         }
         $stream.Dispose(); $fs.Dispose()
