@@ -59,4 +59,5 @@ The app works without them; the word filter is then weaker.
 
 - Pinterest is searched logged out, at a human pace, with your own internet connection.
 - The pictures and videos belong to their owners. Use what you download as reference and B-roll in line with each owner's rights.
-- Mac is tested. Windows and Linux should work (Python standard library only) but are not tested yet.
+- Tested on Mac and on Windows (the Windows test in `.github/workflows/windows-test.yml` installs and runs the whole app on
+  GitHub's Windows computers). Linux should work (Python standard library only) but is not tested yet.

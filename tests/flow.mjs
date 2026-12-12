@@ -51,7 +51,15 @@ for (let k = 0; k < 900 && !ready; k++) { await wait(1000); ready = await p.eval
 const title = await p.evaluate(() => document.querySelector("#mtitle")?.innerText || "");
 const shown = await p.evaluate(() => document.querySelectorAll("#mgrid .mtile.cand:not(.gone)").length);
 console.log(`build ready after ${Math.round((Date.now() - t0) / 1000)} s: ${title}`);
+await wait(4000);   // the tiles fly into their places first
 await p.screenshot({ path: path.join(D, "2 assets.png") });
+const overlap = await p.evaluate(() => {   // pairs of tiles that cover more than 15 % of the smaller one
+  const r = [...document.querySelectorAll("#mgrid .mtile")].map(e => e.getBoundingClientRect()).filter(x => x.width > 2 && x.height > 2);
+  let n = 0; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
+    const w = Math.min(r[i].right, r[j].right) - Math.max(r[i].left, r[j].left), h = Math.min(r[i].bottom, r[j].bottom) - Math.max(r[i].top, r[j].top);
+    if (w > 0 && h > 0 && w * h > 0.15 * Math.min(r[i].width * r[i].height, r[j].width * r[j].height)) n++; }
+  return n; });
+check(overlap === 0, `the grid tiles sit in rows, none on top of another (${overlap} overlapping pairs)`);
 check(ready && /\d+/.test(title) && !/^0 /.test(title), `the build finished with assets (${title})`);
 for (const s of ["#mgrid", "#mdl"]) { const v = (await seen(s)).max; check(v >= 0.9, `a person can see ${s} (opacity ${v})`); }
 const tiles = (await seen("#mgrid .mtile")).n;
