@@ -1,7 +1,7 @@
 # The Windows text reader: one picture with words, one with none. The first must give text, the second none.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
-$dir = Join-Path $env:TEMP 'ocrcheck'; New-Item -ItemType Directory -Force $dir | Out-Null
+$dir = Join-Path $HOME 'ocrcheck'; New-Item -ItemType Directory -Force $dir | Out-Null
 function Pic($path, $text) {
     $b = New-Object System.Drawing.Bitmap 900, 500; $g = [System.Drawing.Graphics]::FromImage($b)
     $g.Clear([System.Drawing.Color]::FromArgb(40, 60, 90))

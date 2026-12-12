@@ -38,9 +38,9 @@ $inv = [Globalization.CultureInfo]::InvariantCulture
 foreach ($path in $args) {
     $items = @()
     try {
-        $full = [IO.Path]::GetFullPath($path)
-        $file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($full)) ([Windows.Storage.StorageFile])
-        $stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
+        # the file through .NET (no StorageFile: it can refuse a short 8.3 path such as C:\Users\RUNNER~1)
+        $fs = [IO.File]::OpenRead([IO.Path]::GetFullPath($path))
+        $stream = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($fs)
         $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
         $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
         $W = [double]$bitmap.PixelWidth; $H = [double]$bitmap.PixelHeight
@@ -48,14 +48,15 @@ foreach ($path in $args) {
         foreach ($line in $result.Lines) {
             $x0 = [double]::MaxValue; $y0 = [double]::MaxValue; $x1 = 0.0; $y1 = 0.0
             foreach ($w in $line.Words) {
-                $r = $w.BoundingRect
-                $x0 = [Math]::Min($x0, $r.X); $y0 = [Math]::Min($y0, $r.Y)
-                $x1 = [Math]::Max($x1, $r.X + $r.Width); $y1 = [Math]::Max($y1, $r.Y + $r.Height)
+                $r = $w.BoundingRect; $rx = [double]$r.X; $ry = [double]$r.Y; $rw = [double]$r.Width; $rh = [double]$r.Height
+                $x0 = [Math]::Min($x0, $rx); $y0 = [Math]::Min($y0, $ry)
+                $x1 = [Math]::Max($x1, $rx + $rw); $y1 = [Math]::Max($y1, $ry + $rh)
             }
-            $area = if ($W -gt 0 -and $H -gt 0 -and $x1 -gt $x0) { ($x1 - $x0) * ($y1 - $y0) / ($W * $H) } else { 0 }
-            $items += '[' + ($line.Text | ConvertTo-Json -Compress) + ', 1.0, ' + $area.ToString('0.######', $inv) + ']'
+            [double]$area = 0.0
+            if ($W -gt 0 -and $H -gt 0 -and $x1 -gt $x0) { $area = ($x1 - $x0) * ($y1 - $y0) / ($W * $H) }
+            $items += '[' + ([string]$line.Text | ConvertTo-Json -Compress) + ', 1.0, ' + $area.ToString('0.######', $inv) + ']'
         }
-        $stream.Dispose()
-    } catch { }
+        $stream.Dispose(); $fs.Dispose()
+    } catch { [Console]::Error.WriteLine("ocrwin: $path : $($_.Exception.Message) (line $($_.InvocationInfo.ScriptLineNumber))") }
     '{"file": ' + ($path | ConvertTo-Json -Compress) + ', "text": [' + ($items -join ', ') + ']}'
 }
