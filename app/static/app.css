@@ -238,7 +238,9 @@ kbd{font:600 12px var(--sans);min-width:24px;height:24px;padding:0 6px;display:i
   .dna-body{flex-direction:column}.dna-left{width:100%}
   .wall{opacity:.3}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* reduce motion (a Mac or Windows setting): every animation jumps to its end state at once. Not "animation:none": the screens
+   start at opacity 0 and an animation shows them, so with none the whole app stayed invisible (found by the Windows test, 2026-12-12) */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}}
 
 /* the 10% test run switch under the build button */
 .testrun{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--dim);cursor:pointer}

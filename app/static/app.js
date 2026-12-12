@@ -1292,6 +1292,8 @@ $('#mai').addEventListener('click', sendToGpt);
 $('#gptopen').addEventListener('click', () => window.open('https://chatgpt.com/', '_blank', 'noopener'));
 $('#gptcopy').addEventListener('click', async () => { toast((await copyText(gptText())) ? 'Copied again' : 'Copy did not work: use the file in Downloads'); });
 $('#gptclose').addEventListener('click', () => { $('#gptpanel').hidden = true; });
+// the paste key: ⌘V on a Mac, Ctrl+V on Windows and Linux
+if (!/mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '')) document.querySelectorAll('.pastekey').forEach(e => { e.textContent = 'Ctrl+V'; });
 $('#gptpanel').addEventListener('click', e => { if (e.target.id === 'gptpanel') $('#gptpanel').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#gptpanel').hidden) $('#gptpanel').hidden = true; });
 $('#mdl').addEventListener('click', async () => {

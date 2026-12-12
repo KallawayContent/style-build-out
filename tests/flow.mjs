@@ -15,12 +15,32 @@ const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
 const cdp = await p.createCDPSession(); await cdp.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: DL });
 const logs = []; p.on("console", m => logs.push(m.text())); p.on("pageerror", e => logs.push("pageerror " + e));
 const opened = []; b.on("targetcreated", t => opened.push(t.url()));
+// what a person sees of the elements that match: for each, its opacity times the opacity of every parent (0 = invisible; 0 when it
+// has no size). Returns the best one ("max") and how many are clearly visible ("n", 0.9 or more).
+const seen = sel => p.evaluate(s => {
+  const vis = e => {
+    const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return 0;
+    let o = 1; for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === "none" || c.visibility === "hidden") return 0; o *= +c.opacity; }
+    return o;
+  };
+  const v = [...document.querySelectorAll(s)].map(vis);
+  return { max: Math.round(Math.max(0, ...v) * 100) / 100, n: v.filter(x => x >= 0.9).length };
+}, sel);
+const reduce = await p.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+console.log(`browser ${await b.version()}, ${await p.evaluate(() => navigator.platform)}; this computer asks for reduced motion: ${reduce}`);
 
 // the intro (the swipe deck design)
 await p.goto(`${O}/`, { waitUntil: "networkidle2", timeout: 90000 }); await wait(4000);
 await p.screenshot({ path: path.join(D, "1 intro.png") });
 const deck = await p.evaluate(() => [...document.querySelectorAll(".hcard img")].filter(i => i.naturalWidth > 0).length);
 check(deck >= 2, `the intro shows its swipe deck (${deck} pictures loaded)`);
+for (const s of ["#intro", ".hcard", "#intro input", "#intro button"]) { const v = (await seen(s)).max; check(v >= 0.9, `a person can see ${s} (opacity ${v}, reduced motion ${reduce})`); }
+// the other motion setting too: a person with "reduce motion" on (or off) must see the same page
+await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: reduce ? "no-preference" : "reduce" }]);
+await p.reload({ waitUntil: "networkidle2", timeout: 90000 }); await wait(4000);
+await p.screenshot({ path: path.join(D, `1b intro, reduced motion ${!reduce}.png`) });
+for (const s of ["#intro", ".hcard"]) { const v = (await seen(s)).max; check(v >= 0.9, `a person can see ${s} (opacity ${v}, reduced motion ${!reduce})`); }
+await p.emulateMediaFeatures([]);
 
 // swipe + build
 const t0 = Date.now();
@@ -33,6 +53,9 @@ const shown = await p.evaluate(() => document.querySelectorAll("#mgrid .mtile.ca
 console.log(`build ready after ${Math.round((Date.now() - t0) / 1000)} s: ${title}`);
 await p.screenshot({ path: path.join(D, "2 assets.png") });
 check(ready && /\d+/.test(title) && !/^0 /.test(title), `the build finished with assets (${title})`);
+for (const s of ["#mgrid", "#mdl"]) { const v = (await seen(s)).max; check(v >= 0.9, `a person can see ${s} (opacity ${v})`); }
+const tiles = (await seen("#mgrid .mtile")).n;
+check(tiles >= 10, `a person can see the assets in the grid (${tiles} tiles visible)`);
 
 // Send to ChatGPT
 await p.click("#mai"); await wait(1500);
@@ -40,6 +63,9 @@ await p.screenshot({ path: path.join(D, "3 send to chatgpt.png") });
 const clip = await p.evaluate(() => navigator.clipboard.readText().catch(() => ""));
 check(await p.evaluate(() => !document.querySelector("#gptpanel").hidden), "the Send to ChatGPT panel opens");
 check(clip.length > 2000 && clip.startsWith("Here is my B-roll style"), `the style is on the clipboard (${clip.length} characters)`);
+const key = await p.evaluate(() => document.querySelector(".pastekey")?.textContent || "");
+const mac = await p.evaluate(() => /mac/i.test(navigator.platform));
+check(key === (mac ? "⌘V" : "Ctrl+V"), `the panel names this computer's paste key (${key})`);
 await p.click("#gptopen"); await wait(2000);
 check(opened.some(u => /chatgpt\.com/.test(u)), "Open ChatGPT opens chatgpt.com");
 await p.bringToFront(); await p.click("#gptclose"); await wait(400);
