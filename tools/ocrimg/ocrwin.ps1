@@ -1,0 +1,61 @@
+# ocrwin.ps1 (2026-12-12): the Windows version of ocrimg (main.swift, Apple Vision). It reads the words in image files with the
+# OCR engine that is built into Windows 10 and 11 (Windows.Media.Ocr). It needs Windows PowerShell 5.1 (powershell.exe): the WinRT
+# types it uses do not load in PowerShell 7.
+# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File ocrwin.ps1 IMAGE...   -> one JSON line per image, the same as ocrimg:
+#        {"file": ..., "text": [[string, confidence, area], ...]}   (one entry per line of text; area = the line's share of the image;
+#        Windows gives no confidence, so it is 1.0)
+#        ocrwin.ps1 --check   -> "ok" when the OCR engine can start (else the app runs without the text filter)
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]
+$null = [Windows.Storage.Streams.IRandomAccessStream, Windows.Storage.Streams, ContentType = WindowsRuntime]
+$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics.Imaging, ContentType = WindowsRuntime]
+$null = [Windows.Graphics.Imaging.SoftwareBitmap, Windows.Graphics.Imaging, ContentType = WindowsRuntime]
+$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
+$null = [Windows.Media.Ocr.OcrResult, Windows.Foundation, ContentType = WindowsRuntime]
+$null = [Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime]
+
+# PowerShell has no await: turn each WinRT operation into a .NET task and wait for it
+$asTask = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {
+    $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' } |
+    Select-Object -First 1
+function Await($op, [Type]$type) {
+    $task = $asTask.MakeGenericMethod($type).Invoke($null, @($op))
+    $null = $task.Wait(-1)
+    $task.Result
+}
+
+$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
+if (-not $engine) { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('en-US')) }
+if ($args.Count -eq 1 -and $args[0] -eq '--check') {
+    if ($engine) { 'ok' } else { 'no OCR engine' }
+    exit 0
+}
+if (-not $engine) { exit 1 }
+$inv = [Globalization.CultureInfo]::InvariantCulture
+
+foreach ($path in $args) {
+    $items = @()
+    try {
+        $full = [IO.Path]::GetFullPath($path)
+        $file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($full)) ([Windows.Storage.StorageFile])
+        $stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
+        $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
+        $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+        $W = [double]$bitmap.PixelWidth; $H = [double]$bitmap.PixelHeight
+        $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
+        foreach ($line in $result.Lines) {
+            $x0 = [double]::MaxValue; $y0 = [double]::MaxValue; $x1 = 0.0; $y1 = 0.0
+            foreach ($w in $line.Words) {
+                $r = $w.BoundingRect
+                $x0 = [Math]::Min($x0, $r.X); $y0 = [Math]::Min($y0, $r.Y)
+                $x1 = [Math]::Max($x1, $r.X + $r.Width); $y1 = [Math]::Max($y1, $r.Y + $r.Height)
+            }
+            $area = if ($W -gt 0 -and $H -gt 0 -and $x1 -gt $x0) { ($x1 - $x0) * ($y1 - $y0) / ($W * $H) } else { 0 }
+            $items += '[' + ($line.Text | ConvertTo-Json -Compress) + ', 1.0, ' + $area.ToString('0.######', $inv) + ']'
+        }
+        $stream.Dispose()
+    } catch { }
+    '{"file": ' + ($path | ConvertTo-Json -Compress) + ', "text": [' + ($items -join ', ') + ']}'
+}

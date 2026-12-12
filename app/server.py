@@ -30,11 +30,22 @@ FFPROBE = shutil.which("ffprobe")
 
 
 def _ocr_tool():
-    b = ROOT / "tools" / "ocrimg" / "ocrimg"
+    d = ROOT / "tools" / "ocrimg"
+    if os.name == "nt":
+        ps, script = shutil.which("powershell"), d / "ocrwin.ps1"
+        if not (ps and script.exists()):
+            return None
+        cmd = [ps, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(script)]
+        try:
+            r = subprocess.run(cmd + ["--check"], capture_output=True, text=True, timeout=60)
+            return cmd if r.stdout.strip() == "ok" else None
+        except Exception:
+            return None
+    b = d / "ocrimg"
     src = b.with_name("main.swift")
     if not b.exists() and src.exists() and shutil.which("swiftc"):
         subprocess.run(["swiftc", "-O", str(src), "-o", str(b)], capture_output=True, timeout=600)
-    return str(b) if b.exists() else None
+    return [str(b)] if b.exists() else None
 
 
 OCR = _ocr_tool()
@@ -296,7 +307,7 @@ def with_text(urls):
         pairs = [(u, f) for u, f in zip(todo, files) if f]
         if pairs:
             try:
-                r = subprocess.run([OCR] + [str(f) for _, f in pairs], capture_output=True, text=True, timeout=180)
+                r = subprocess.run(OCR + [str(f) for _, f in pairs], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
                 found = {}
                 for line in r.stdout.splitlines():
                     try:
@@ -358,7 +369,7 @@ def video_text(u):
         return False
     has = False
     try:
-        r = subprocess.run([OCR] + [str(x) for x in frames], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(OCR + [str(x) for x in frames], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         for line in r.stdout.splitlines():
             try:
                 if _is_text(json.loads(line)["text"]):

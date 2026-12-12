@@ -29,17 +29,29 @@ Later, say to Codex: "Start the Style Build Out", "Stop the Style Build Out", or
 
 You need Python 3.9 or newer (nothing else to install: the app uses only Python's standard library).
 
+Mac and Linux:
+
 ```
 mkdir -p ~/style-build-out && curl -fsSL https://github.com/KallawayContent/style-build-out/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/style-build-out
 python3 ~/style-build-out/app/start.py
 ```
 
-Then open the address it prints (http://localhost:8787). Stop it with `python3 ~/style-build-out/app/start.py --stop`.
+Windows (PowerShell):
+
+```
+mkdir $HOME\style-build-out -Force | Out-Null; curl.exe -fsSL -o "$env:TEMP\style-build-out.tar.gz" https://github.com/KallawayContent/style-build-out/archive/refs/heads/main.tar.gz; tar -xzf "$env:TEMP\style-build-out.tar.gz" --strip-components=1 -C "$HOME\style-build-out"
+python "$HOME\style-build-out\app\start.py"
+```
+
+Then open the address it prints (http://localhost:8787). Stop it with `python3 ~/style-build-out/app/start.py --stop`
+(Windows: `python "$HOME\style-build-out\app\start.py" --stop`).
 
 ## Optional tools
 
-- **ffmpeg**: lets the app read frames inside videos, to drop videos with captions or words. Mac: `brew install ffmpeg`.
-- **Apple's developer tools** (Mac): the app then builds a small Apple Vision text reader, to drop pictures with words on them.
+- **ffmpeg**: lets the app read frames inside videos, to drop videos with captions or words. Mac: `brew install ffmpeg`;
+  Windows: `winget install --id Gyan.FFmpeg -e`.
+- **The text reader**, to drop pictures with words on them. Windows: built in (the OCR of Windows 10 and 11), nothing to install.
+  Mac: Apple's developer tools (the app then builds a small Apple Vision text reader).
 
 The app works without them; the word filter is then weaker.
 

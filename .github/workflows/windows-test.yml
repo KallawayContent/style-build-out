@@ -1,0 +1,76 @@
+# The Windows test: a Windows computer from GitHub installs and runs the Style Build Out the way AGENTS.md tells Codex to, then a
+# browser runs the whole app (swipe, build, download, Send to ChatGPT). Start it by hand: Actions > Windows test > Run workflow.
+name: Windows test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    name: Windows (${{ matrix.python }})
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: [system, uv]   # system = the Python that is already there; uv = a computer with no Python (AGENTS.md step 1)
+    defaults:
+      run:
+        shell: powershell   # Windows PowerShell 5.1, the PowerShell that every Windows computer has
+    env:
+      PYCMD: ${{ matrix.python }}
+      UV_PYTHON_PREFERENCE: only-managed
+    steps:
+      - name: 0. Get the code as AGENTS.md says (curl.exe to a file, then tar; no git)
+        run: |
+          mkdir $HOME\style-build-out -Force | Out-Null
+          curl.exe -fsSL -o "$env:TEMP\style-build-out.tar.gz" "https://github.com/${{ github.repository }}/archive/${{ github.sha }}.tar.gz"
+          tar -xzf "$env:TEMP\style-build-out.tar.gz" --strip-components=1 -C "$HOME\style-build-out"
+          Get-ChildItem $HOME\style-build-out | Select-Object Name
+      - name: 1. Python
+        run: |
+          if ($env:PYCMD -eq 'uv') {
+            powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+            & "$HOME\.local\bin\uv.exe" run --python 3.12 python --version
+          } else { python --version }
+      - name: 2. The Windows text reader (tools/ocrimg/ocrwin.ps1)
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\style-build-out\tests\ocr_check.ps1"
+      - name: 3. Start the app inside a job that ends everything when it closes (what an agent may do), then close the job
+        run: |
+          cd $HOME\style-build-out
+          if ($env:PYCMD -eq 'uv') { & "$HOME\.local\bin\uv.exe" run --python 3.12 python tests\job_kill.py } else { python tests\job_kill.py }
+          if ($LASTEXITCODE -ne 0) { Get-Content .cache\server.out -ErrorAction SilentlyContinue; exit 1 }
+      - name: 4. The whole app in a browser (swipe, build, Send to ChatGPT, download)
+        run: |
+          $port = (Get-Content $HOME\style-build-out\.cache\server.pid).Split(' ')[1]
+          mkdir $env:RUNNER_TEMP\pp -Force | Out-Null
+          cd $env:RUNNER_TEMP\pp
+          npm init -y | Out-Null
+          npm i puppeteer-core@24 --silent
+          $env:APP = "http://localhost:$port"; $env:OUT = "$env:RUNNER_TEMP\out"
+          $env:CHROME = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+          Copy-Item "$HOME\style-build-out\tests\flow.mjs" .   # node finds puppeteer-core next to the script
+          node flow.mjs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: 5. The text filter ran inside the app
+        run: |
+          cd $HOME\style-build-out
+          Get-Content .cache\server.out
+          if (Select-String -Path .cache\server.out -Pattern 'no OCR' -Quiet) { Write-Error 'the app started without the text filter'; exit 1 }
+          $t = Get-Content .cache\text.json -Raw | ConvertFrom-Json
+          $n = @($t.PSObject.Properties).Count; $w = @($t.PSObject.Properties | Where-Object { $_.Value -eq $true }).Count
+          "pictures checked for words: $n, with words (dropped): $w"
+          if ($n -lt 20) { Write-Error 'too few pictures were checked'; exit 1 }
+      - name: 6. Stop the app
+        run: |
+          cd $HOME\style-build-out
+          if ($env:PYCMD -eq 'uv') { & "$HOME\.local\bin\uv.exe" run --python 3.12 python app\start.py --stop } else { python app\start.py --stop }
+      - name: Keep the screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}\out
+            ~\style-build-out\.cache\server.out
+          if-no-files-found: ignore
