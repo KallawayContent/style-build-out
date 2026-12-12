@@ -31,6 +31,11 @@ ol{margin:0;padding-left:22px;color:var(--dim)} ol b{color:var(--ink);font-weigh
 li{margin:0 0 8px}
 .small{color:var(--dim);font-size:14px;margin:0}
 footer{color:var(--dim);font-size:14px;margin-top:40px}
+.phone{display:none;border-color:rgba(243,238,230,.35)}
+.phone.on{display:block}
+.phone h2{color:var(--ink)}
+.phone p{margin:0;color:var(--dim)}
+.where{color:var(--dim);font-size:14px;margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -39,16 +44,23 @@ footer{color:var(--dim);font-size:14px;margin-top:40px}
   <h1>Style Build Out</h1>
   <p class="lead">Swipe through real styles, find the look of your B-roll, then get hundreds of images and videos in that look.</p>
 
+  <div class="card phone" id="phone">
+    <h2>OPEN THIS ON YOUR COMPUTER</h2>
+    <p>The Style Build Out runs on your Mac or Windows computer, with Codex in the ChatGPT app. Send yourself the link and open it there.</p>
+    <div class="btns"><a class="ghost" id="mail" style="background:var(--ink);color:#0b0b0e;border:0" href="mailto:?subject=Style%20Build%20Out&body=Open%20this%20on%20my%20computer%3A%20https%3A%2F%2Fkallawayai.com%2Fstyle-build-out">Email me the link</a><button class="ghost" id="copylink" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Copy the link</button></div>
+  </div>
+
   <div class="card">
     <h2>PASTE THIS INTO CODEX</h2>
     <div class="line" id="line">Read https://github.com/KallawayContent/style-build-out/blob/main/AGENTS.md and follow it to install the Style Build Out on this computer and open it.</div>
     <div class="btns"><button id="copy">Copy</button><a class="ghost" href="https://openai.com/codex/" target="_blank" rel="noopener">What is Codex?</a><a class="ghost" href="https://github.com/KallawayContent/style-build-out" target="_blank" rel="noopener">See the code</a></div>
+    <p class="where">Codex is in the ChatGPT desktop app (or type <code>codex</code> in a terminal). A free ChatGPT account works.</p>
   </div>
 
   <div class="card">
     <h2>WHAT HAPPENS</h2>
     <ol>
-      <li><b>Codex installs it</b> on your computer and opens it in your browser. Free, no account.</li>
+      <li><b>Codex installs it</b> on your computer and opens it in your browser. It's free: all you need is ChatGPT.</li>
       <li><b>You swipe.</b> Keep what you like, trash the rest. The deck learns your look as you go.</li>
       <li><b>You build your assets.</b> Tell it what your videos are about. It finds 300 images and videos in your styles, with no words on them.</li>
       <li><b>You download them</b> in one zip, and send your style to ChatGPT for shot lists, more searches and tags for an AI editor.</li>
@@ -65,6 +77,12 @@ for (let c = 0; c < cols; c++) {
   const mine = T.filter((_, i) => i % cols === c); [...mine, ...mine].forEach(u => { const im = new Image(); im.src = u; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; col.appendChild(im); });
   s.appendChild(col);
 }
+// on a phone: the card that says to open the page on a computer
+if (matchMedia('(max-width: 760px), (pointer: coarse)').matches) document.getElementById('phone').classList.add('on');
+document.getElementById('copylink').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText('https://kallawayai.com/style-build-out'); e.target.textContent = 'Copied'; } catch (err) { e.target.textContent = 'kallawayai.com/style-build-out'; }
+  setTimeout(() => e.target.textContent = 'Copy the link', 2500);
+});
 document.getElementById('copy').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(document.getElementById('line').textContent); e.target.textContent = 'Copied'; }
   catch (err) { e.target.textContent = 'Select the line and copy it'; }

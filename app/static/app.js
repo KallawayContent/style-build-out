@@ -35,6 +35,8 @@ async function boot() {
   S.A.forEach(a => S.byId[a.id] = a);
   const ids = shuffle(S.A.map(a => a.id));
   const NC = 9, cols = Array.from({ length: NC }, (_, k) => ids.filter((_, i) => i % NC === k).slice(0, 7));
+  // the intro is design 6 (hero.js) unless ?hero=0: then the wall below is hidden, so it is not built (no pictures to load)
+  if (new URLSearchParams(location.search).get('hero') !== '0') return;
   $('#drift').innerHTML = cols.map(c => `<div class="col">${[...c, ...c].map(id => `<img src="sheets/${id}.jpg" alt="">`).join('')}</div>`).join('');
   const bg = new URLSearchParams(location.search).get('bg') || '0';
   $('#intro').dataset.bg = bg;

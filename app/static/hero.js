@@ -1,6 +1,8 @@
 (() => {
-  const n = new URLSearchParams(location.search).get('hero');
-  if (!n) return;
+  // THE FINAL INTRO = DESIGN 6:
+  // no ?hero = 6; ?hero=0 = the old picture wall; ?hero=1..8 = the other designs
+  const q = new URLSearchParams(location.search).get('hero'), n = q === null ? '6' : q;
+  if (!n || n === '0') return;
   const intro = document.getElementById('intro'); if (!intro) return;
   intro.dataset.hero = n;
   const pics = Array.from({ length: 13 }, (_, i) => `intro/f${String(i + 1).padStart(2, '0')}.jpg`);
