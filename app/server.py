@@ -559,12 +559,12 @@ class _DirSink:
     def close(self): pass
 
 
-SKILL_FILE = "For ChatGPT/my-style-build-out.md"
-SKILL_README = ("Your style for ChatGPT and Codex.\n\n"
-                "- ChatGPT: upload my-style-build-out.md (or paste its text) and say \"read this and help me with B-roll in my style\".\n"
-                "  ChatGPT cannot open a folder on your computer: drag a few of your pictures into the chat too.\n"
-                "- Codex: say \"read my-style-build-out.md and follow it\". Codex saves it as a skill in ~/.codex/skills/my-style-build-out/,\n"
-                "  can open every file here, and can run the searches and download more B-roll in your style to your computer.\n")
+SKILL_FILE = "For ChatGPT/b-roll-finder.md"
+SKILL_README = ("Your B-roll Finder, for the ChatGPT app.\n\n"
+                "- Open the ChatGPT app, click Codex, and say \"read b-roll-finder.md and follow it\" (or paste its text).\n"
+                "  It saves your style as a skill, then asks about your next video: it can find B-roll in your style for it,\n"
+                "  or put the B-roll in your video for you (a rough cut).\n"
+                "- A normal chat or chatgpt.com cannot open this folder: there, drag a few of your pictures into the chat too.\n")
 
 
 def _collect(st, items, skill, sink):

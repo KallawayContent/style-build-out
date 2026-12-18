@@ -1180,96 +1180,184 @@ function libraryItems() {
   return M.cands.filter(c => c.shown && !c.removed).map(c => ({ pin: c.it.pin, aesthetic: c.it.aesthetic, url: c.it.url, orig: c.it.orig, video: c.it.video, video_url: c.it.video_url, video_hls: c.it.video_hls, color: c.it.color, match: pct(c) / 100, query: c.it.query, topic: c.it.topic || null }));
 }
 $('#msave').addEventListener('click', async () => { const p = await saveProfile(); toast(`Saved to ${p}`); });
-// ---------- 5b. the file for your own AI ----------
-// "package this with a skill file for people to run so that AI can be way more in depth with more than eight terms to search ...
-// a whole rundown of what styles they picked, what kind of other stuff to search, and then how best to scan the images".
-// One SKILL.md, made in the page from the user's own swipes: in the zip ("For your AI/") and on its own button.
 function aiSkill(folder) {
   const sc = scores(), kept = sc.filter(x => x.s.keep + x.s.love > 0), tot = kept.reduce((t, x) => t + x.s.keep + x.s.love, 0) || 1;
   const trashed = sc.filter(x => x.s.trash > 0 && x.s.keep + x.s.love === 0).sort((x, y) => y.s.trash - x.s.trash);
   const topic = S.topic || M.topic || '', subs = topic ? (M.subs?.length ? M.subs : topicSubjects(topic)) : [];
   const name = $('#s2name')?.textContent.trim() || kept[0]?.a.name || 'My look';
   const q = t => `"${t}"`, phr = a => (a.phrases || a.search || []);
+  const words = kept.slice(0, 4).map(x => lookWord(x.a)).filter(Boolean);
+  const w1 = words[0] || 'my style words';
   const L = [];
-  L.push('---', 'name: my-style-build-out',
-    `description: My video B-roll look ("${name}") from Build Your Visual Aesthetic (kallawayai.com/visual-aesthetic). Use it when I ask for B-roll, footage, images or a moodboard in my style: it lists the styles I kept, the searches to run, and how to check, rank and tag what you find.`,
-    '---', '', `# My style: ${name}`, '',
-    '## How to use this file', '',
-    '- **In ChatGPT:** read all of it. Then help me with B-roll in this look: ask what my next video is about, write a shot list',
-    '  for it in my styles, give me the searches to run, and make pictures in this look when I ask for them.',
-    '- **In Codex** (you can run commands on my computer): first save this file as `~/.codex/skills/my-style-build-out/SKILL.md`,',
-    '  so you can use it again in every project. Then follow "How to find more B-roll in my look" below, and save what you find',
-    '  in a folder I name (else `~/Movies/My style B-roll/`). Tag the files when I edit with an AI editor (the last part).', '',
-    `I made this on ${new Date().toISOString().slice(0, 10)} by swiping ${S.hist.length} pictures: ${S.keeps.length} kept, ${S.hist.length - S.keeps.length} trashed.`,
-    'Use it to find more B-roll (stills and videos) that looks like the pictures I kept.' + (topic ? ` My videos are about: **${topic}**.` : ''), '');
+  L.push('---', 'name: b-roll-finder',
+    `description: My B-roll Finder, my video look ("${name}") from Build Your Visual Aesthetic (kallawayai.com/visual-aesthetic). Use it whenever I ask for B-roll, footage or images for a video, or ask you to add B-roll to my video. It has my styles, where to search for each kind of line, and how to put the B-roll in my video.`,
+    '---', '', `# My B-roll Finder: ${name}`, '',
+    `I made this on ${new Date().toISOString().slice(0, 10)} by swiping ${S.hist.length} pictures: ${S.keeps.length} kept, ${S.hist.length - S.keeps.length} trashed.`
+      + (topic ? ` My videos are about: **${topic}**.` : ''), '',
+    '## Do this now (the first time I paste this)', '',
+    '1. **Check that you can work on my computer.** If you cannot open my files or run commands (a normal ChatGPT chat, or chatgpt.com',
+    '   in a browser), tell me in one line: "To find and download B-roll for you, paste this in the **Codex** tab of the ChatGPT app."',
+    '   Then help as well as you can from this text.',
+    '2. **Save this whole file as a skill:** `~/.codex/skills/b-roll-finder/SKILL.md` (Windows: `%USERPROFILE%\\.codex\\skills\\b-roll-finder\\SKILL.md`).',
+    '   Then you can use it again in every project.',
+    folder ? `3. **Learn my look.** Open my folder \`${folder}\` and look at about 12 pictures in \`Your picks/\`. They ARE my look.`
+      : '3. **Learn my look** from "My styles" below.',
+    '   Do not search, download or tag anything now.',
+    '4. **Send me this message, and then stop and wait for my answer.** Keep it this short and this simple:', '',
+    '> Done! I saved your style as your **B-roll Finder**. Now I can find B-roll in your look for any video you make.',
+    '>',
+    "> **What's your next video about?**",
+    '>',
+    "> When it's ready, pick one:",
+    '> 1. **Find my B-roll.** I download clips in your style, and you add them to your edit yourself.',
+    "> 2. **Add it for me.** Send me your video or your script, and I'll put the right clip on each line.", '');
+  L.push('## When I tell you about my next video', '',
+    '1. **Get the words.** I give you a topic, a script or a video. With a video, write down what I say first (see "Add it for me").',
+    '   With only a topic, ask once for the script; if I have none, find B-roll for the topic and its main subjects.',
+    '2. **Split the script into lines and give each line a type.** The type decides how stylized its B-roll is:',
+    '   - **SPECIFIC:** the line names ONE real thing the viewer must recognise: a named company, product, person, place or event',
+    '     ("Starlink\'s new dish", "Elon Musk", "the 2018 Santo Domingo trash wave"). Stock footage in my style cannot stand in for it,',
+    '     so find footage of THAT exact thing. It often looks less stylized, and that is right.',
+    '   - **GENERAL:** the line talks about a KIND of thing ("satellites", "plastic bottles", "a busy morning", "money"). The SUBJECT',
+    '     must be right: the shot must show that thing. My style decides which good shots come first: a great shot of the right subject',
+    '     beats a stylized shot of something else.',
+    '   - **IDEA or FEELING:** the line is an idea, a metaphor or a feeling ("it\'s a race nobody can win", "it\'s pretty wild"). The STYLE',
+    '     must be right; the subject is free (any shot that carries the feeling: a storm, a shadow, an empty street). My aesthetic, from Pinterest.',
+    '   The more specific the line, the less stylized its B-roll. The more abstract the line, the more it looks like my style.',
+    '3. **Videos or images.** Follow my style and my answer. Ask me once if I want more video clips (more motion) or more still',
+    '   images, unless I already said it.',
+    '4. **Tell me the plan in 2 or 3 short lines before you search.** Change the words to fit my video, for example:', '',
+    '> Your B-roll depends on what each line says. Lines that name a real thing, like Starlink itself, get real footage of it, so they',
+    '> look less stylized. Lines about a kind of thing get the best footage of that thing, the closest to your look first. Lines that are an idea or a feeling get your',
+    '> full look. Do you want more video clips or more still images?', '',
+    '   If a line is SPECIFIC, also say: "Instagram and TikTok often have the best real clips of this, but I can\'t search them well.',
+    '   Search them yourself and paste me links to the good ones." Download those links with yt-dlp, without a login.',
+    '5. **Search** (see "Where to search"), **check** what you find (see "Check what you found"), and **download** the good ones.',
+    '6. **Save** everything for this video in one folder: `B-roll/<video name>/` in my folder (or a folder I name). Start each file name',
+    '   with the line number and say what it shows: `03 landfill from above.mp4`. Add `sources.txt` with the link of every file.',
+    '7. **Finish with one short message:** where the files are, and: "Want me to add them to your video? Send me the video or the script."', '');
+  L.push('## Where to search, for each type of line', '',
+    '### SPECIFIC lines: footage of that exact thing', '',
+    'Search in this order:', '',
+    '1. The thing\'s own YouTube channel (the company, the person, the event): launch, keynote, product and B-roll videos.',
+    '2. Its newsroom or press kit, which often has a B-roll pack. Sites often block scripts: then give me the link and ask me to save the files.',
+    '3. Instagram and TikTok: the links I paste you.',
+    '4. Posts on X by the company and its leaders: find them with a web search; download with yt-dlp, without a login.',
+    '5. News videos LAST: at most 2 for each thing, and never a shot with a channel logo or a news banner. News footage looks flat.', '',
+    '- **Check the date.** A video from before the event can show an older product or another event.',
+    '- Download 4K when it exists.', '',
+    '### GENERAL lines: the right subject first, then my style', '',
+    `- **Pinterest:** search "<subject> + my style words" (for example "plastic bottles ${w1}"). Pinterest understands a look.`,
+    '- **YouTube:** search the PLAIN subject ("landfill aerial", "plastic bottles recycling plant") and the named places from your',
+    '  research. Style words do not work on YouTube: it does not sort by look. Good sources: documentaries, drone channels, B-roll and',
+    '  stock-footage channels, and the official organisations of the topic (space agencies, museums, the groups that work on it).',
+    '- **Then pick by my look:** among the good shots of the right subject, put the ones closest to my kept pictures first (colour, light,',
+    '  grain), and drop the ones that look like the styles I trashed.',
+    '- **Research first.** Use what you know plus a web search to find the real, named places, events and facts behind the subject:',
+    '  footage I would never know to search for. Example for plastic waste: the biggest landfills by name, famous rivers full of trash,',
+    '  the cleanup projects and what they caught. Search for those by name.',
+    '- Do not stop at Pinterest: it is one source, not the only one.', '',
+    '### IDEA or FEELING lines: my aesthetic', '',
+    '- Pinterest, logged out, with my style words (see "My styles" and "The Pinterest method").', '',
+    '### What Pinterest is good and bad at', '',
+    '- **Good:** close-ups, mood, texture, still images, one consistent look.',
+    '- **Bad:** big wide shots, anything named or specific, news topics.',
+    '- Niche searches give few videos, and often 40 to 60 % of the results drop out (fast-cut edits, text on the picture, small or short',
+    '  files). Fill a thin line from YouTube or Pixabay, and tell me where the files came from.', '',
+    '### How to find the good shots inside a YouTube video', '',
+    '1. Search with `yt-dlp "ytsearch20:<words>"`, and also list the uploads of the official channel. Use MANY source videos (about 10',
+    '   for each thing) and take only a FEW shots from each (about 4; up to 8 from a B-roll or drone video; 2 from news). Variety wins.',
+    '2. Download a small copy (480p) of each video. Split it into shots (PySceneDetect, or the scene detection of ffmpeg). Keep shots',
+    '   of about 2 to 12 seconds.',
+    '3. Drop shots with burned-in text or subtitles, talking heads, corner logos, black or blown-out frames, blur, and near copies of',
+    '   a shot you already have.',
+    '4. Sort the rest: does the shot show what the line needs (an open picture model like SigLIP 2 helps, if you can install it), plus',
+    '   motion and sharpness. The sort only puts them in order: looking at the contact sheet decides.',
+    '5. Download only the chosen parts at full size (`yt-dlp --download-sections "*START-END"`), 4K when there is one.', '',
+    '### AI-made footage', '',
+    'Many YouTube channels post AI-made videos on new topics. Do not drop them automatically: keep them, add "(maybe AI)" to the file',
+    'name, and let me judge.', '');
+  L.push('## Check what you found', '',
+    '- Look at what you found as contact sheets (12 to a sheet; for a video, frames from the start, middle and end). Drop the misses.',
+    '- Show me a contact sheet before you download hundreds of files.',
+    '- The same picture in another size or crop counts once.', '');
+  L.push('## When a source blocks you', '',
+    '- **Pinterest blocks the logged-out searches:** wait a few minutes and search more slowly. If it stays blocked, offer me Apify (below).',
+    '- **YouTube says "Sign in to confirm you\'re not a bot":** skip that video. Never use my login or my browser cookies, on any site.',
+    '- **Pixabay (free):** free stock videos to fill a thin line. Ask me to make a free account at pixabay.com; my key is on',
+    '  pixabay.com/api/docs once I am logged in. I paste it to you.',
+    '- **Apify (a paid backup for Pinterest):** it runs the Pinterest searches from its own servers. It costs money, so ASK ME FIRST,',
+    '  and tell me: the free plan gives $5 of credit a month (about 50 searches); Starter is $19 a month (about 190 searches). Use it',
+    '  only for the searches that failed. My steps: make an account at apify.com, open console.apify.com/settings/integrations',
+    '  (Settings > API & Integrations), create a personal API token, copy it (Apify shows it only once) and paste it to you. On a paid',
+    '  plan, also set a maximum monthly usage under Billing, so it can never cost more than I expect. A cheap Pinterest search actor',
+    '  is "shahidirfan/Pinterest-Search-Scraper" (about $0.001 a result; add " video" to the search for videos).', '');
+  L.push('## Add it for me (I want you to put the B-roll in my video)', '',
+    '1. **Tools, all free.** You need ffmpeg (it cuts and joins video), yt-dlp (it downloads clips) and faster-whisper (it writes down',
+    '   what I say, with the time of every word). Before you install anything, tell me what you install and why, for example:', '',
+    "> To edit your video I'll install 3 free tools: ffmpeg (cuts video), yt-dlp (downloads clips) and faster-whisper (writes down",
+    "> what you say, with the time of each word). faster-whisper runs on your own computer, so there's no account, no upload and no",
+    '> cost. The first time, it downloads its "small" speech model (about 500 MB), only once. OK?', '',
+    '   Install: ffmpeg with `brew install ffmpeg` (Mac) or `winget install --id Gyan.FFmpeg -e` (Windows); then',
+    '   `python3 -m pip install yt-dlp faster-whisper` (Windows: `py -m pip install ...`). Use the model "small" with',
+    '   `word_timestamps=True` and `compute_type="int8"` (fine on a normal laptop). "base" is faster; "medium" is more exact.',
+    '2. **Write down what I say,** with the time of every word. Split it into lines (a sentence, or a clear part of one).',
+    '3. **Pick B-roll for each line:** the clips I picked first; else the best clips you found for that line; if a line has none yet,',
+    '   find some first (see "When I tell you about my next video").',
+    '4. **Tag only the clips of this video** (see "Tags") so the right clip lands on the right words.',
+    '5. **Build the rough cut** with ffmpeg:',
+    '   - My video and my voice stay as they are, from start to end. The B-roll is muted and covers the whole frame, cropped to the',
+    '     shape of my video (9:16 for a vertical video), with no black bars.',
+    '   - A clip starts on the first word of its line and lasts about 1.5 to 4 seconds. A still image moves a little (a slow zoom).',
+    '   - Stay on my face for about the first second, and do not cover more than about 60 % of the video.',
+    '   - No clip twice. Change the shot size from one clip to the next (wide, close, detail).',
+    '   - No music, sound effects, titles or text: this is a rough cut.',
+    '6. **Deliver** `<video name> rough cut.mp4` and a folder `B-roll in order/` with the clips numbered in the order they play',
+    '   (`01 0m03s Starlink dish on a roof.mp4`). Then tell me:', '',
+    '> Your rough cut is ready. The clips are in "B-roll in order", numbered in the order they play, so you can drop them into your own',
+    "> editor and change anything. Want a different clip somewhere? Tell me the line.", '');
+  L.push('## Tags (only for "Add it for me")', '',
+    'For each clip, write one entry in `tags.json`: `file`; `kind` (still or video) and `seconds`; `shape` (vertical, square, horizontal);',
+    '`style` (which of my styles); `subject` (what it shows, in plain words: "a man typing on a laptop at night"); `people` (none, hands,',
+    'one person, a group; a face or not); `shot` (extreme close-up, close-up, medium, wide, aerial); `motion` (still, slow, fast; the',
+    'camera move); `mood` (2 to 3 words); `ideas` (3 to 6 things it can show in a script: "working late", "focus", "money").',
+    'Match each line to the clips whose `subject` and `ideas` fit its words and whose `mood` fits how it feels.', '');
   if (folder) L.push('## My files', '',
-    `My B-roll pictures and videos are saved on my computer in this folder: \`${folder}\``, '',
+    `My B-roll pictures and videos are in this folder on my computer: \`${folder}\``, '',
     '- One file for each piece, the best match first: `001-<style>.jpg` or `.mp4`.',
-    '- `Your picks/` = the pictures I kept while swiping.' + (topic ? ` \`Your look in ${topic}/\` = the pieces in my topic.` : ''),
+    '- `Your picks/` = the pictures I kept while swiping. They show my look best.' + (topic ? ` \`Your look in ${topic}/\` = the pieces in my topic.` : ''),
     '- `manifest.json` = for each file: its Pinterest link, its style and how close it is to my look.',
-    '- **Codex:** open this folder first and look at the files: they ARE my look. Use them when I ask for B-roll, and tag them',
-    '  (the last part of this file) when I edit with an AI editor. Do not download them again.',
-    '- **ChatGPT:** you cannot open this folder. I upload some of these pictures to the chat: study them, they show my look.', '');
-  L.push('## The styles I kept (the most first)', '');
+    '- Use these files when they fit a line. Do not download them again.', '');
+  L.push('## My styles (the ones I kept, the most first)', '');
   kept.slice(0, 8).forEach((x, i) => {
     const a = x.a, n = x.s.keep + x.s.love;
     L.push(`### ${i + 1}. ${a.name} (${Math.round(n / tot * 100)} % of my keeps: ${n} kept, ${x.s.trash} trashed)`, '', a.look || '', '',
       `- Colours: ${(a.palette || []).join(', ')}`, `- Light: ${a.light || ''}`, `- Grade: ${a.grade || ''}`,
       `- Mood: ${(a.mood || []).join(', ')}`, `- Family: ${a.family || ''}`,
+      `- My style words: ${lookWord(a)}`,
       `- Pinterest searches for this style: ${phr(a).map(q).join(', ')}`, '');
   });
   if (trashed.length) L.push('## The styles I trashed (stay away from these)', '', trashed.slice(0, 12).map(x => `- ${x.a.name}: ${x.a.look || ''}`).join('\n'), '');
   if (topic) {
     L.push(`## My topic: ${topic}`, '', 'Things a camera can film for it (start with these, then add more):', '', subs.map(x => `- ${x}`).join('\n'), '',
-      'Search EVERY kept style with EVERY subject ("<style words> <subject>"). For example:', '');
-    kept.slice(0, 6).forEach(x => subs.forEach(su => L.push(`- "${lookWord(x.a)} ${su}"`)));
-    L.push('', `Then think of 20 to 30 MORE things to film for "${topic}" that are different from the list above: places, objects,`,
-      'hands at work, people, screens, motion, nature. Only one of each kind (one robot, not ten). Search each one in my top styles too.', '');
+      'For a general line on Pinterest, put my style words with each subject (on YouTube, search the plain subject). For example:', '');
+    kept.slice(0, 6).forEach(x => subs.slice(0, 3).forEach(su => L.push(`- "${lookWord(x.a)} ${su}"`)));
+    L.push('');
   }
   L.push('## The pictures I kept', '', ...S.keeps.map(k => `- https://www.pinterest.com/pin/${k.it.pin}/ (${S.byId[k.it.aesthetic]?.name || ''})`), '');
-  L.push('## How to find more B-roll in my look', '',
-    'This is the method the Style Build Out uses. Do it with your own tools.', '',
-    '1. **Search Pinterest, logged out.** Run every search above as a picture search and as a video search',
-    '   (pinterest.com/search/pins/?q=... and pinterest.com/search/videos/?q=...). Take 2 to 3 pages of each. Keep a pause between searches.',
+  L.push('## The Pinterest method', '',
+    '1. **Search logged out.** Run each search as a picture search and as a video search (pinterest.com/search/pins/?q=... and',
+    '   pinterest.com/search/videos/?q=...). Take 2 to 3 pages of each. Keep a pause between searches.',
     '2. **Drop pictures with words on them.** Read each picture with OCR: two or more words (quotes, ads, watermarks, subtitles) = out.',
-    '   Also drop tutorials, presets, templates and mockups (words like these in the pin title).',
-    '   Drop stock photos with a watermark (Adobe Stock, Shutterstock, Dreamstime, iStock, Getty, Alamy, 123RF, Depositphotos):',
-    '   check the pin title, the source link and the picture itself. A faint watermark is easy to miss: look at each picture big.',
-    '   For a VIDEO, read 4 frames inside it (at 15, 40, 65 and 90 % of its length), not only its cover: captions often come in later.',
-    '3. **Drop near copies.** The same picture in another size or crop counts once.',
-    '4. **Rank by LOOK.** Compare each picture with the pictures I kept: brightness, contrast, colour (warm or cool, how colourful),',
-    '   and texture (grain, softness). Close to my keeps = up; close to the styles I trashed = down.',
-    '5. **Rank by CONTENT.** With an open picture model (we use SigLIP 2: google/siglip2-so400m-patch14-384), give every picture a vector.',
-    '   Score = the mean similarity to my 6 closest kept pictures minus 0.6 x the same for my 4 closest trashed ones.',
-    '   The order = 45 % look + 55 % content.',
-    ...(topic ? ['6. **Check the topic.** Score each topic picture against the text "a photo of <its own subject>" with the same model.',
-      '   Under about 0.06 = it does not show the subject: drop it. Order the topic pictures by 40 % topic, 40 % look, 20 % content.'] : []),
-    `${topic ? 7 : 6}. **Keep variety.** Take the subjects in turn (one subject cannot fill the list). A video goes in only when it ranks`,
-    '   as well as the stills, and at most half of the list is videos.',
-    `${topic ? 8 : 7}. **Look at the result.** Show me a contact sheet before you download hundreds. Remove what does not fit and take the next best.`,
-    '', 'Save the pictures and videos in one folder for each style, and a list of the links (pin page + file).', '');
-  // TAGS FOR AN AI EDITOR
-  L.push('## After the download: tag every file (only if I edit with an AI editor)', '',
-    'Do this when I edit with an AI editor, or when I ask an AI to place the B-roll in my video. Then it can pick the right',
-    'picture for each part of the script. If I place the B-roll by hand, skip this part.', '',
-    '1. **Look at every file.** A picture: the picture itself. A video: 3 frames (start, middle, end). Work in batches of 12 on one contact sheet.',
-    '2. **Write one entry for each file** in `tags.json` (and the same in `tags.csv`, for a spreadsheet):',
-    '   - `file`: the file name, and `original`: the name it had before step 3',
-    '   - `kind`: still or video; `seconds` for a video; `shape`: vertical, square or horizontal',
-    '   - `style`: which of my styles above it belongs to',
-    '   - `subject`: what it shows, in plain words ("a man typing on a laptop at night")',
-    '   - `people`: none, hands only, one person or a group; and if a face is visible',
-    '   - `place`: indoor or outdoor, and where (office, city street at night, beach)',
-    '   - `shot`: extreme close-up, close-up, medium, wide or aerial',
-    '   - `motion` (videos): still, slow or fast, and the camera move (push in, pan, handheld)',
-    '   - `mood`: 2 to 3 words (calm, tense, hopeful, lonely, powerful)',
-    '   - `light`: daylight, golden hour, night, neon or low light; `colours`: the 3 main colours as hex codes',
-    '   - `ideas`: 3 to 6 things it can show in a script ("working late", "focus", "the future of AI", "money")',
-    '   - `keywords`: 8 to 15 single words for search',
-    '3. **Give each file a name a person can read:** `<style>_<subject>_<shot>` (for example `moody-dark_man-typing-laptop-night_close-up.jpg`).',
-    '4. **To place B-roll from a script:** for each line, take the files whose `ideas` and `keywords` match what the line says, and',
-    '   whose `mood` matches how it feels. Use a video for a line longer than about 2 seconds. Use a file only once in a video,',
-    '   and change the `shot` from one B-roll to the next.', '');
+    '   Also drop tutorials, presets, templates and mockups (words like these in the pin title), and stock photos with a watermark',
+    '   (Adobe Stock, Shutterstock, Dreamstime, iStock, Getty, Alamy, 123RF, Depositphotos). For a video, read 4 frames inside it',
+    '   (at 15, 40, 65 and 90 % of its length), not only its cover: captions often come in later.',
+    '3. **Drop near copies.**',
+    '4. **Rank by look:** compare each picture with the pictures I kept (brightness, contrast, warm or cool colour, how colourful,',
+    '   grain, softness). Close to my keeps = up; close to the styles I trashed = down.',
+    '5. **Rank by content** if you can run an open picture model (we use SigLIP 2: google/siglip2-so400m-patch14-384): the mean',
+    '   similarity to my 6 closest kept pictures minus 0.6 x the same for my 4 closest trashed ones. Order = 45 % look + 55 % content.',
+    '6. **Keep variety:** take the subjects in turn, so one subject cannot fill the list.', '');
   return L.join('\n');
 }
 function saveText(text, fn) {
@@ -1284,7 +1372,7 @@ function saveText(text, fn) {
 // panel says to drag a few pictures into the chat.
 const GPT = { text: '', poll: 0 };
 function gptText(folder) {
-  return 'Here is my B-roll style from Build Your Visual Aesthetic (kallawayai.com/visual-aesthetic). Read all of it, then follow "How to use this file".\n'
+  return 'Here is my B-roll style from Build Your Visual Aesthetic (kallawayai.com/visual-aesthetic). Read all of it, then follow "Do this now".\n'
     + (folder ? `My B-roll pictures and videos are in this folder on my computer: ${folder}\n` : '') + '\n' + aiSkill(folder);
 }
 async function copyText(t) {
@@ -1339,7 +1427,7 @@ async function sendToGpt() {
 }
 $('#mai').addEventListener('click', sendToGpt);
 $('#gptshow').addEventListener('click', () => fetch('api/reveal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: S.name }) }));
-$('#gptopen').addEventListener('click', () => window.open('https://chatgpt.com/', '_blank', 'noopener'));
+$('#gptopen').addEventListener('click', () => window.open('https://chatgpt.com/download', '_blank', 'noopener'));   // the ChatGPT app (its Codex tab can open the folder)
 $('#gptcopy').addEventListener('click', async () => { toast((await copyText(GPT.text || gptText(''))) ? 'Copied again' : 'Copy did not work: use the file in the folder'); });
 $('#gptclose').addEventListener('click', () => { $('#gptpanel').hidden = true; });
 // the paste key: ⌘V on a Mac, Ctrl+V on Windows and Linux

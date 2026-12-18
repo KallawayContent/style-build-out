@@ -54,11 +54,12 @@ To update to the newest version: stop the app, run step 0 again (it replaces the
   and 11 through Windows PowerShell (`tools/ocrimg/ocrwin.ps1`); nothing to install. Without either, the text filter is off.
 - **The picture model:** `AB_MODEL=0` keeps it off. The ranking then uses colour, light and texture, which is good enough.
 
-## When the user gives you their style file (my-style-build-out.md)
+## When the user gives you their style file (b-roll-finder.md)
 
-The "Send to ChatGPT" button and the zip ("For ChatGPT/") give the user a file with their styles. When they give it to you, read
-all of it and follow its part "How to use this file". It tells you to save it as the skill `~/.codex/skills/my-style-build-out/SKILL.md`,
-then how to search Pinterest (logged out, with pauses), how to check and rank what you find, and how to tag every file for an AI editor.
+The "Send to ChatGPT" button and the zip ("For ChatGPT/") give the user their B-roll Finder: a file with their styles. When they give
+it to you, read all of it and follow its part "Do this now": save it as the skill `~/.codex/skills/b-roll-finder/SKILL.md`, learn the
+look from their picks, send the short message it gives, and wait. Its other parts say how to find B-roll for each kind of line of their
+next video, and how to put the B-roll in their video as a rough cut.
 
 ## Rules
 

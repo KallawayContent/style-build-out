@@ -75,7 +75,7 @@ const key = await p.evaluate(() => document.querySelector(".pastekey")?.textCont
 const mac = await p.evaluate(() => /mac/i.test(navigator.platform));
 check(key === (mac ? "⌘V" : "Ctrl+V"), `the panel names this computer's paste key (${key})`);
 await p.click("#gptopen"); await wait(2000);
-check(opened.some(u => /chatgpt\.com/.test(u)), "Open ChatGPT opens chatgpt.com");
+check(opened.some(u => /chatgpt\.com\/download/.test(u)), "Get the ChatGPT app opens chatgpt.com/download");
 await p.bringToFront(); await p.click("#gptclose"); await wait(400);
 
 // the download
@@ -86,7 +86,7 @@ await wait(2000); files = fs.readdirSync(DL);
 console.log("downloads:", files.join(" | "));
 const zip = files.find(x => x.endsWith(".zip"));
 check(!!zip && fs.statSync(path.join(DL, zip)).size > 100000, `the zip downloaded (${zip || "none"})`);
-check(files.includes("my-style-build-out.md"), "the style file downloaded");
+check(!!zip && fs.readFileSync(path.join(DL, zip)).includes("For ChatGPT/b-roll-finder.md"), "the zip holds the B-roll Finder file (For ChatGPT/b-roll-finder.md)");
 const errs = logs.filter(l => /pageerror/i.test(l));
 check(errs.length === 0, "no page errors" + (errs.length ? ": " + errs.join(" / ") : ""));
 await b.close();
